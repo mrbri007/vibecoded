@@ -1,156 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nura Health — Biological Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+/* ──────────────────────────────────────────
+   RESET & ROOT
+────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --moss:#2E4036;--clay:#CC5833;--cream:#F2F0E9;--charcoal:#1A1A1A;
+  --moss-light:#3d5549;--moss-dark:#1e2b24;
+  --cream-dark:#e8e5dc;--clay-light:#d96b45;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:var(--cream);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--charcoal);
+  overflow-x:hidden;
+  cursor:none;
+}
 
-<!doctype html>
-<html lang="en" suppressHydrationWarning>
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo-dark.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <script>
-      // Force dark mode immediately before React loads to prevent flash
-      (function() {
-        // Always enforce dark theme
-        localStorage.setItem('theme', 'dark');
-        localStorage.setItem('theme-mode', 'dark');
-        document.documentElement.classList.add('dark', 'night');
-        document.documentElement.classList.remove('light', 'morning', 'afternoon', 'evening');
-        document.documentElement.setAttribute('data-theme', 'night');
-      })();
+/* ──────────────────────────────────────────
+   CUSTOM CURSOR
+────────────────────────────────────────── */
+#cursor{
+  position:fixed;width:12px;height:12px;border-radius:50%;
+  background:var(--clay);pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:width .3s cubic-bezier(.34,1.56,.64,1),
+              height .3s cubic-bezier(.34,1.56,.64,1),
+              opacity .3s;
+  mix-blend-mode:multiply;
+}
+#cursor-trail{
+  position:fixed;width:36px;height:36px;border-radius:50%;
+  border:1.5px solid var(--moss);pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:left .14s ease,top .14s ease,width .3s,height .3s,border-color .3s;
+}
 
-      // Critical Recovery Logic: Detect white screen (script/style load failure) and force refresh
-      // We use the capture phase (third param true) to catch load failures
-      window.addEventListener('error', function(event) {
-        const target = event.target || event.srcElement;
-        const isAsset = target && (target.tagName === 'SCRIPT' || target.nodeName === 'SCRIPT' || target.tagName === 'LINK' || target.nodeName === 'LINK');
-        
-        // Check for MIME type error or asset load failure (404)
-        const isMimeError = event.message && (
-          event.message.toLowerCase().indexOf('mime') !== -1 ||
-          event.message.toLowerCase().indexOf('strict mime') !== -1
-        );
-        const isLoadError = !event.message && isAsset; 
+/* ──────────────────────────────────────────
+   NOISE OVERLAY
+────────────────────────────────────────── */
+#noise{
+  position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:300px 300px;
+}
 
-        if (isMimeError || isLoadError) {
-            console.warn('[RECOVERY] Asset load failure detected. Cleaning up and reloading...');
-            
-            try {
-              // 1. Unregister all service workers to clear stale caches
-              if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.getRegistrations().then(function(registrations) {
-                  for(let registration of registrations) {
-                    registration.unregister();
-                  }
-                });
-              }
+/* ──────────────────────────────────────────
+   SCROLLBAR
+────────────────────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--moss);border-radius:99px}
 
-              // 2. Force hard reload with loop prevention
-              const lastRefresh = sessionStorage.getItem('last_recovery_refresh');
-              const now = Date.now();
-              if (!lastRefresh || (now - parseInt(lastRefresh)) > 5000) {
-                sessionStorage.setItem('last_recovery_refresh', now.toString());
-                setTimeout(function() { window.location.reload(true); }, 100);
-              }
-            } catch (e) {
-              window.location.reload(true);
-            }
-        }
-      }, true);
+/* ──────────────────────────────────────────
+   NAVBAR
+────────────────────────────────────────── */
+#navbar{
+  position:fixed;top:1.5rem;left:50%;transform:translateX(-50%);
+  z-index:9997;width:min(920px,90vw);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.8rem 1.75rem;border-radius:999px;
+  transition:all .5s cubic-bezier(.4,0,.2,1);
+  color:#fff;
+}
+.nav-inner.scrolled{
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(46,64,54,.15);
+  color:var(--moss);
+  box-shadow:0 8px 40px rgba(0,0,0,.08);
+}
+.nav-logo{
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:1.15rem;
+  letter-spacing:-.03em;
+}
+.nav-links{
+  display:flex;gap:2.2rem;font-size:.78rem;font-weight:500;
+  letter-spacing:.07em;text-transform:uppercase;
+}
+.nav-links a{text-decoration:none;color:inherit;opacity:.7;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-cta{
+  font-size:.78rem;font-weight:700;padding:.6rem 1.4rem;border-radius:999px;
+  background:var(--clay);color:#fff;border:none;cursor:none;
+  letter-spacing:.04em;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+}
+.nav-cta:hover{transform:scale(1.08);box-shadow:0 8px 28px rgba(204,88,51,.4)}
 
-      // Handle unhandled rejections (ChunkLoadErrors)
-      window.onunhandledrejection = function(event) {
-        if (event.reason && (
-          event.reason.name === 'ChunkLoadError' || 
-          (event.reason.message && (
-            event.reason.message.indexOf('module script') !== -1 ||
-            event.reason.message.indexOf('chunk') !== -1 ||
-            event.reason.message.indexOf('MIME') !== -1
-          ))
-        )) {
-          console.warn('[RECOVERY] Chunk/Module load error detected. Reloading...');
-          if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(function(regs) {
-              for(let r of regs) r.unregister();
-              window.location.reload(true);
-            });
-          } else {
-            window.location.reload(true);
-          }
-        }
-      };
-    </script>
+/* ──────────────────────────────────────────
+   HERO
+────────────────────────────────────────── */
+#hero{
+  height:100dvh;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1470115636492-6d2b56f9146d?w=1800&q=80') center/cover no-repeat;
+  transform:scale(1.06);will-change:transform;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    135deg,
+    rgba(8,15,10,.94) 0%,
+    rgba(20,35,25,.82) 35%,
+    rgba(30,44,36,.65) 65%,
+    rgba(46,64,54,.25) 100%
+  );
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 7vw 9vh;max-width:800px;
+}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  color:var(--clay);letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:1.8rem;opacity:0;transform:translateY(20px);
+}
+.hero-line1{
+  display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  font-size:clamp(3.8rem,7.5vw,7rem);color:#eeeae2;
+  line-height:.92;letter-spacing:-.035em;
+  opacity:0;transform:translateY(30px);
+}
+.hero-line2{
+  display:block;font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-weight:300;font-size:clamp(4.2rem,9vw,8.5rem);
+  color:var(--clay);line-height:.88;letter-spacing:-.02em;
+  opacity:0;transform:translateY(30px);
+}
+.hero-sub{
+  margin-top:2.8rem;font-size:1.05rem;color:rgba(238,234,226,.58);
+  font-weight:300;line-height:1.75;max-width:500px;
+  opacity:0;transform:translateY(20px);
+}
+.hero-actions{
+  margin-top:2.8rem;display:flex;gap:1.1rem;align-items:center;
+  opacity:0;transform:translateY(20px);
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:1rem 2.4rem;background:var(--clay);color:#fff;
+  border:none;border-radius:999px;font-weight:700;font-size:.9rem;
+  cursor:none;letter-spacing:.04em;position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;background:var(--clay-light);
+  transform:translateX(-105%);transition:transform .45s cubic-bezier(.4,0,.2,1);
+}
+.btn-primary span{position:relative;z-index:1}
+.btn-primary:hover::before{transform:translateX(0)}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 12px 36px rgba(204,88,51,.4)}
+.btn-ghost{
+  padding:1rem 2.2rem;background:transparent;color:rgba(238,234,226,.75);
+  border:1.5px solid rgba(238,234,226,.22);border-radius:999px;
+  font-weight:500;font-size:.9rem;cursor:none;letter-spacing:.03em;
+  transition:all .35s;
+}
+.btn-ghost:hover{border-color:rgba(238,234,226,.55);color:#eeeae2;transform:scale(1.05)}
 
-    <!-- PWA / Basic Meta Tags -->
-    <meta name="theme-color" content="#3b82f6" />
-    <meta name="description" content="Type your goal. Get a Week 1 plan in under 2 minutes. FocusAI breaks learning and building goals into daily steps with focus sessions — free to start." />
-    <meta name="keywords" content="productivity, task management, AI task manager, goal breakdown, execution engine, FocusAI, productivity tool, ADHD productivity, time management" />
-    <meta name="author" content="FocusAI" />
+.hero-stats{
+  position:absolute;right:7vw;bottom:9vh;display:flex;flex-direction:column;
+  gap:2rem;z-index:2;opacity:0;transform:translateY(20px);
+}
+.hero-stat-num{
+  font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:500;
+  color:#eeeae2;line-height:1;text-align:right;
+}
+.hero-stat-label{
+  font-size:.67rem;color:rgba(238,234,226,.38);letter-spacing:.12em;
+  text-transform:uppercase;margin-top:.25rem;text-align:right;
+}
 
-    <!-- Open Graph (Facebook, Discord, iMessage, etc) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tryfocusai.com/" />
-    <meta property="og:title" content="FocusAI — Plan less. Finish more." />
-    <meta property="og:description" content="Type your goal. Get a Week 1 plan in under 2 minutes. Daily steps, resources, and focus sessions — free to start." />
-    <meta property="og:image" content="https://tryfocusai.com/logo-dark.png" />
+.hero-scroll{
+  position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  color:rgba(238,234,226,.3);font-family:'JetBrains Mono',monospace;
+  font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;z-index:2;
+}
+.scroll-line{
+  width:1px;height:52px;
+  background:linear-gradient(to bottom,transparent,rgba(204,88,51,.7));
+  animation:scrollPulse 2.2s ease-in-out infinite;
+}
+@keyframes scrollPulse{
+  0%,100%{opacity:.35;transform:scaleY(1)}
+  50%{opacity:1;transform:scaleY(1.12)}
+}
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://tryfocusai.com/" />
-    <meta name="twitter:title" content="FocusAI — Plan less. Finish more." />
-    <meta name="twitter:description" content="Type your goal. Get a Week 1 plan in under 2 minutes. Daily steps and focus sessions — free to start." />
-    <meta name="twitter:image" content="https://tryfocusai.com/logo-dark.png" />
+/* ──────────────────────────────────────────
+   FEATURES
+────────────────────────────────────────── */
+#features{padding:11rem 7vw;background:var(--cream)}
+.section-label{
+  font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--clay);
+  letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.5rem;
+}
+.features-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:5rem;gap:2rem;
+}
+.features-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  font-size:clamp(2.6rem,4.8vw,4.2rem);letter-spacing:-.04em;
+  line-height:.97;color:var(--charcoal);max-width:580px;
+}
+.features-title em{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-weight:300;font-size:1.18em;color:var(--moss);
+}
+.features-sub{
+  max-width:300px;font-size:.88rem;opacity:.45;line-height:1.75;flex-shrink:0;
+}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
 
-    <!-- Mobile PWA Meta Tags -->
-    <meta name="mobile-web-app-capable" content="yes" />
-    <!-- Apple PWA Meta Tags (legacy) -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="FocusAI" />
-    <!-- Use a vector icon for apple-touch to avoid missing/invalid PNGs in dev; replace with a proper PNG for production if desired -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/logo-dark.png" />
+.feature-card{
+  border-radius:2.5rem;padding:2.5rem;position:relative;overflow:hidden;
+  min-height:440px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.fc-moss{background:var(--moss);color:#fff}
+.fc-cream{background:var(--cream-dark);border:1px solid rgba(46,64,54,.1)}
+.fc-charcoal{background:var(--charcoal);color:#fff}
+.fc-label{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  letter-spacing:.18em;text-transform:uppercase;opacity:.45;margin-bottom:.8rem;
+}
+.fc-title{
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:1.45rem;
+  letter-spacing:-.025em;line-height:1.2;margin-bottom:1rem;
+}
+.fc-sub{font-size:.82rem;opacity:.52;line-height:1.65;font-weight:300}
 
-    <!-- Microsoft PWA Meta Tags -->
-    <meta name="msapplication-TileColor" content="#3b82f6" />
-    <meta name="msapplication-config" content="/browserconfig.xml" />
+/* Shuffler */
+.shuffler-wrap{position:relative;height:168px;margin-top:1.75rem}
+.shuffle-card{
+  position:absolute;left:0;right:0;
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.14);
+  border-radius:1.3rem;padding:1.1rem 1.3rem;
+  backdrop-filter:blur(10px);
+  transition:top .62s cubic-bezier(.34,1.56,.64,1),
+             transform .62s cubic-bezier(.34,1.56,.64,1),
+             opacity .62s cubic-bezier(.34,1.56,.64,1);
+}
+.shuffle-card-label{
+  font-family:'JetBrains Mono',monospace;font-size:.59rem;
+  letter-spacing:.13em;text-transform:uppercase;opacity:.45;
+}
+.shuffle-card-val{font-size:1.55rem;font-weight:700;margin-top:.3rem;color:#fff}
+.shuffle-card-bar{margin-top:.85rem;height:3px;border-radius:99px;background:rgba(255,255,255,.13)}
+.shuffle-card-fill{height:100%;border-radius:99px;background:var(--clay);transition:width 1s ease}
 
-    <!-- Web App Manifest -->
-    <link rel="manifest" href="/manifest.json" />
+/* Typewriter */
+.tw-live{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
+.tw-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--clay);
+  animation:pulse 2s ease-in-out infinite;flex-shrink:0;
+}
+@keyframes pulse{
+  0%,100%{opacity:.35;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.4)}
+}
+.tw-live-label{
+  font-family:'JetBrains Mono',monospace;font-size:.59rem;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--clay);opacity:.7;
+}
+.tw-display{
+  font-family:'JetBrains Mono',monospace;font-size:.88rem;
+  line-height:1.55;color:rgba(26,26,26,.8);min-height:4rem;
+}
+.tw-cursor{
+  display:inline-block;width:2px;height:.95em;background:var(--clay);
+  margin-left:1px;vertical-align:middle;
+  animation:blink .82s step-end infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.tw-metrics{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:auto;padding-top:1rem}
+.tw-metric{background:rgba(46,64,54,.07);border-radius:1rem;padding:.8rem 1rem}
+.tw-metric-val{
+  font-family:'JetBrains Mono',monospace;font-size:1.05rem;
+  font-weight:500;color:var(--moss);
+}
+.tw-metric-label{font-size:.6rem;opacity:.45;margin-top:.2rem;letter-spacing:.05em}
 
-    <title>FocusAI — AI Task Management & Goal Execution Engine</title>
-    <link rel="canonical" href="https://tryfocusai.com/" />
-    
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "FocusAI",
-      "operatingSystem": "Web",
-      "applicationCategory": "ProductivityApplication",
-      "description": "Stop planning, start finishing. FocusAI is an AI-powered execution engine built for high-performers to break down goals into actionable tasks effortlessly.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+/* Scheduler */
+.sched-days{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin-top:1.5rem}
+.sched-day{
+  aspect-ratio:1;border-radius:.75rem;display:flex;align-items:center;
+  justify-content:center;font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;
+  background:rgba(255,255,255,.07);color:rgba(255,255,255,.35);
+  border:1px solid rgba(255,255,255,.07);
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+}
+.sched-day.active{
+  background:var(--clay);color:#fff;border-color:var(--clay);transform:scale(1.18);
+}
+.sched-day.today{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.65)}
+.sched-save{
+  margin-top:1rem;padding:.75rem;border-radius:1rem;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  text-align:center;font-family:'JetBrains Mono',monospace;
+  font-size:.62rem;letter-spacing:.13em;color:rgba(255,255,255,.4);
+  transition:all .45s;
+}
+.sched-save.active{background:rgba(204,88,51,.28);border-color:var(--clay);color:#fff}
+
+/* ──────────────────────────────────────────
+   PHILOSOPHY
+────────────────────────────────────────── */
+#philosophy{
+  background:var(--charcoal);padding:11rem 7vw;
+  position:relative;overflow:hidden;
+}
+.phil-texture{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1400&q=60') center/cover no-repeat;
+  opacity:.055;transform:scale(1.12);will-change:transform;
+}
+.phil-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto}
+.phil-tag{
+  font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--clay);
+  letter-spacing:.22em;text-transform:uppercase;margin-bottom:3.5rem;
+}
+.phil-contrast{
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;
+  align-items:end;margin-bottom:4rem;
+}
+.phil-q{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:300;
+  font-size:clamp(1.1rem,2vw,1.8rem);color:rgba(242,240,233,.32);
+  line-height:1.5;letter-spacing:-.02em;
+}
+.phil-q strong{color:rgba(242,240,233,.5);font-weight:500}
+.phil-a{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:clamp(2.2rem,4.2vw,3.8rem);color:var(--cream);
+  line-height:1.08;letter-spacing:-.025em;
+  border-left:2px solid var(--clay);padding-left:1.8rem;
+}
+.phil-body{
+  color:rgba(242,240,233,.32);font-size:1rem;line-height:1.85;
+  max-width:640px;font-weight:300;margin-bottom:4.5rem;
+}
+.phil-body em{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  color:rgba(242,240,233,.52);
+}
+.phil-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.phil-pillar{
+  padding:2.2rem;border-radius:1.75rem;
+  background:rgba(242,240,233,.04);border:1px solid rgba(242,240,233,.07);
+  transition:border-color .35s,background .35s;
+}
+.phil-pillar:hover{background:rgba(242,240,233,.065);border-color:rgba(242,240,233,.13)}
+.phil-pillar-num{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  color:var(--clay);letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.2rem;
+}
+.phil-pillar-title{
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:1.1rem;
+  color:var(--cream);margin-bottom:.85rem;
+}
+.phil-pillar-text{font-size:.82rem;color:rgba(242,240,233,.38);line-height:1.72}
+
+/* ──────────────────────────────────────────
+   PROTOCOL STACK
+────────────────────────────────────────── */
+#protocol{background:var(--cream);padding:6rem 0 10rem}
+.protocol-header{text-align:center;margin-bottom:5rem;padding:0 7vw}
+.protocol-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  font-size:clamp(2.8rem,5vw,4.5rem);letter-spacing:-.04em;color:var(--charcoal);
+}
+.protocol-title em{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-weight:300;color:var(--moss);
+}
+.protocol-stack{position:relative;padding-bottom:4rem}
+.protocol-card{
+  width:88%;max-width:1140px;margin:0 auto;
+  border-radius:2.75rem;min-height:58vh;position:sticky;top:11vh;
+  display:flex;align-items:center;overflow:hidden;
+  transform-origin:top center;will-change:transform,filter,opacity;
+  margin-bottom:2rem;
+}
+.pc-1{background:var(--moss)}
+.pc-2{background:var(--charcoal)}
+.pc-3{background:var(--clay)}
+.pc-content{
+  padding:5rem 6rem;display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;width:100%;
+}
+.pc-num{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  color:rgba(255,255,255,.28);letter-spacing:.22em;text-transform:uppercase;
+  margin-bottom:1.75rem;
+}
+.pc-heading{
+  font-family:'Outfit',sans-serif;font-weight:700;
+  font-size:clamp(2.2rem,3.8vw,3.2rem);color:#fff;
+  line-height:1.08;letter-spacing:-.03em;margin-bottom:1.1rem;
+}
+.pc-heading em{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-weight:300;font-size:1.08em;
+}
+.pc-desc{font-size:.9rem;color:rgba(255,255,255,.48);line-height:1.75;margin-bottom:2rem}
+.pc-pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.55rem 1.1rem;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  font-size:.74rem;color:rgba(255,255,255,.55);
+  font-family:'JetBrains Mono',monospace;letter-spacing:.07em;
+}
+.pc-visual{display:flex;align-items:center;justify-content:center}
+.pc-canvas{width:100%;max-width:290px;aspect-ratio:1}
+
+/* Protocol SVG animations */
+@keyframes helixSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.helix-outer{animation:helixSpin 12s linear infinite;transform-origin:center}
+.helix-inner{animation:helixSpin 8s linear infinite reverse;transform-origin:center}
+@keyframes ekgDash{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.ekg-line{animation:ekgDash 2.8s linear infinite}
+@keyframes scanMove{0%{transform:translateY(-100%)}100%{transform:translateY(500%)}}
+.scan-laser{animation:scanMove 2.4s linear infinite}
+
+/* ──────────────────────────────────────────
+   MEMBERSHIP
+────────────────────────────────────────── */
+#membership{padding:11rem 7vw;background:var(--cream-dark)}
+.mem-header{text-align:center;margin-bottom:5.5rem}
+.mem-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  font-size:clamp(2.8rem,5vw,4.2rem);letter-spacing:-.04em;margin-bottom:1rem;
+}
+.mem-title em{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-weight:300;color:var(--moss);
+}
+.mem-sub{color:rgba(26,26,26,.45);font-size:1rem;max-width:480px;margin:0 auto;line-height:1.7}
+.mem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;max-width:1140px;margin:0 auto}
+.mem-card{border-radius:2.5rem;padding:2.75rem;position:relative;overflow:hidden}
+.mc-basic{background:#fff;border:1px solid rgba(46,64,54,.09)}
+.mc-perf{background:var(--moss);color:#fff}
+.mc-elite{background:var(--charcoal);color:#fff}
+.mc-badge{
+  display:inline-flex;padding:.32rem .95rem;border-radius:999px;
+  font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:1.6rem;
+}
+.mc-badge-basic{background:rgba(46,64,54,.09);color:var(--moss)}
+.mc-badge-perf{background:rgba(255,255,255,.14);color:rgba(255,255,255,.8)}
+.mc-badge-elite{background:rgba(204,88,51,.18);color:#e07a57}
+.mc-card-title{
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:1.4rem;
+  letter-spacing:-.025em;
+}
+.mc-price{
+  font-family:'JetBrains Mono',monospace;margin:1.75rem 0;
+  display:flex;align-items:baseline;gap:.3rem;
+}
+.mc-currency{font-size:1.2rem;opacity:.45}
+.mc-amount{font-size:3.1rem;font-weight:700;letter-spacing:-.045em}
+.mc-period{font-size:.73rem;opacity:.38;letter-spacing:.07em}
+.mc-features{
+  list-style:none;margin:1.75rem 0;
+  display:flex;flex-direction:column;gap:.85rem;
+}
+.mc-features li{
+  font-size:.84rem;display:flex;align-items:center;gap:.8rem;opacity:.5;
+}
+.mc-features li::before{
+  content:'';width:5px;height:5px;border-radius:50%;
+  background:currentColor;flex-shrink:0;
+}
+.mc-features li.on{opacity:1}
+.mc-btn{
+  width:100%;padding:1.05rem;border-radius:999px;font-weight:700;
+  font-size:.86rem;cursor:none;letter-spacing:.04em;border:none;
+  margin-top:1.75rem;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.mc-btn::before{
+  content:'';position:absolute;inset:0;
+  transition:transform .45s cubic-bezier(.4,0,.2,1);
+}
+.mc-btn span{position:relative;z-index:1}
+.mc-btn-basic{background:rgba(46,64,54,.09);color:var(--moss)}
+.mc-btn-basic::before{background:rgba(46,64,54,.16);transform:translateX(-105%)}
+.mc-btn-perf{background:var(--clay);color:#fff}
+.mc-btn-perf::before{background:var(--clay-light);transform:translateX(-105%)}
+.mc-btn-elite{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.13)}
+.mc-btn-elite::before{background:rgba(255,255,255,.07);transform:translateX(-105%)}
+.mc-btn:hover{transform:scale(1.04);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.mc-btn:hover::before{transform:translateX(0)}
+.mc-pop-tag{
+  position:absolute;top:1.6rem;right:1.6rem;
+  background:var(--clay);color:#fff;
+  font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:.3rem .85rem;border-radius:999px;
+}
+
+/* ──────────────────────────────────────────
+   FOOTER
+────────────────────────────────────────── */
+footer{
+  background:var(--charcoal);
+  border-radius:4rem 4rem 0 0;
+  padding:5.5rem 7vw 3.5rem;
+  color:rgba(242,240,233,.55);
+}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:3.5rem;margin-bottom:4.5rem;
+}
+.footer-logo{
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:1.55rem;
+  color:var(--cream);letter-spacing:-.03em;margin-bottom:1.1rem;
+}
+.footer-tagline{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.1rem;color:rgba(242,240,233,.3);line-height:1.6;max-width:270px;
+}
+.footer-col-title{
+  font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--cream);margin-bottom:1.4rem;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.footer-links a{
+  text-decoration:none;color:rgba(242,240,233,.38);font-size:.84rem;
+  transition:color .22s;
+}
+.footer-links a:hover{color:var(--cream)}
+.footer-bottom{
+  border-top:1px solid rgba(242,240,233,.07);
+  padding-top:2.2rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-copy{font-size:.74rem;color:rgba(242,240,233,.22);letter-spacing:.04em}
+.footer-status{
+  display:flex;align-items:center;gap:.65rem;
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;
+  color:rgba(242,240,233,.38);letter-spacing:.09em;
+}
+.status-dot{
+  width:7px;height:7px;border-radius:50%;background:#22c55e;
+  animation:statusPulse 2.5s ease-in-out infinite;flex-shrink:0;
+}
+@keyframes statusPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}
+  50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}
+}
+
+/* ──────────────────────────────────────────
+   REVEAL UTILITY
+────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(32px)}
+
+/* ──────────────────────────────────────────
+   RESPONSIVE
+────────────────────────────────────────── */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .features-grid,.mem-grid,.phil-contrast,.phil-pillars,.footer-top{grid-template-columns:1fr}
+  .pc-content{grid-template-columns:1fr;padding:3rem 2.5rem}
+  .pc-visual{display:none}
+  .features-header{flex-direction:column;align-items:flex-start;gap:1.5rem}
+  .hero-stats{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Noise -->
+<div id="noise"></div>
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner" id="nav-inner">
+    <div class="nav-logo">Nura Health</div>
+    <div class="nav-links">
+      <a href="#features">Science</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#protocol">Protocol</a>
+      <a href="#membership">Membership</a>
+    </div>
+    <button class="nav-cta" aria-label="Begin your health protocol">Begin Protocol</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section id="hero" aria-label="Hero — Nature is the Algorithm">
+  <div class="hero-bg" id="hero-bg" role="img" aria-label="Moody dark forest background"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="h-ey">01 — Biological Intelligence Platform</div>
+    <span class="hero-line1" id="h-l1">Nature is the</span>
+    <span class="hero-line2" id="h-l2">Algorithm.</span>
+    <p class="hero-sub" id="h-sub">
+      Precision health protocols engineered from your unique biological signature.
+      Not wellness — <em style="font-family:'Cormorant Garamond',serif;font-style:italic">optimisation</em>.
+    </p>
+    <div class="hero-actions" id="h-act">
+      <button class="btn-primary"><span>Start Your Audit →</span></button>
+      <button class="btn-ghost">View the Science</button>
+    </div>
+  </div>
+
+  <div class="hero-stats" id="h-stats" aria-label="Key statistics">
+    <div class="hero-stat">
+      <div class="hero-stat-num">94.7%</div>
+      <div class="hero-stat-label">Protocol Efficacy</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">12k+</div>
+      <div class="hero-stat-label">Active Participants</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3.2×</div>
+      <div class="hero-stat-label">Optimisation Rate</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FEATURES
+════════════════════════════════════════ -->
+<section id="features" aria-label="Feature dashboard">
+  <div class="section-label">02 — Intelligence Architecture</div>
+  <div class="features-header">
+    <h2 class="features-title">
+      Precision instruments<br/>for <em>biological clarity</em>
+    </h2>
+    <p class="features-sub">
+      Each system interfaces directly with your biological data stream,
+      operating continuously in real-time.
+    </p>
+  </div>
+
+  <div class="features-grid">
+
+    <!-- Card 1: Diagnostic Shuffler -->
+    <div class="feature-card fc-moss reveal" tabindex="0" aria-label="Audit Intelligence — Diagnostic Shuffler">
+      <div>
+        <div class="fc-label">Audit Intelligence</div>
+        <div class="fc-title">Epigenetic<br/>Diagnostic Engine</div>
+        <div class="fc-sub">Cross-referencing 400+ biomarkers against your longitudinal biological profile.</div>
+      </div>
+      <div class="shuffler-wrap" id="shuffler" aria-live="polite"></div>
+    </div>
+
+    <!-- Card 2: Neural Stream Typewriter -->
+    <div class="feature-card fc-cream reveal" style="transition-delay:.12s" aria-label="Neural Stream — Live Telemetry">
+      <div>
+        <div class="fc-label" style="color:var(--clay)">Neural Stream</div>
+        <div class="fc-title" style="color:var(--charcoal)">Live Telemetry<br/>Interface</div>
+        <div class="fc-sub" style="color:var(--charcoal)">Real-time biological signal processing and adaptive response calibration.</div>
+      </div>
+      <div style="margin-top:1.5rem;flex:1;display:flex;flex-direction:column;gap:.9rem">
+        <div class="tw-live">
+          <div class="tw-dot" aria-hidden="true"></div>
+          <div class="tw-live-label">Live Feed — Active</div>
+        </div>
+        <div class="tw-display" aria-live="polite">
+          <span id="tw-text"></span><span class="tw-cursor" aria-hidden="true"></span>
+        </div>
+        <div class="tw-metrics">
+          <div class="tw-metric">
+            <div class="tw-metric-val" id="tw-v1">82.4</div>
+            <div class="tw-metric-label">Coherence Score</div>
+          </div>
+          <div class="tw-metric">
+            <div class="tw-metric-val" id="tw-v2">97ms</div>
+            <div class="tw-metric-label">Signal Latency</div>
+          </div>
+          <div class="tw-metric">
+            <div class="tw-metric-val" id="tw-v3">↑3.2%</div>
+            <div class="tw-metric-label">Circadian Shift</div>
+          </div>
+          <div class="tw-metric">
+            <div class="tw-metric-val" id="tw-v4">14</div>
+            <div class="tw-metric-label">Active Signals</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Protocol Scheduler -->
+    <div class="feature-card fc-charcoal reveal" style="transition-delay:.24s" aria-label="Adaptive Regimen — Protocol Scheduler">
+      <div>
+        <div class="fc-label">Adaptive Regimen</div>
+        <div class="fc-title">Protocol<br/>Scheduler</div>
+        <div class="fc-sub">Automated regimen calibration across your full circadian architecture.</div>
+      </div>
+      <div style="position:relative">
+        <div class="sched-days" id="sched-days" aria-label="Weekly schedule">
+          <div class="sched-day" data-i="0">S</div>
+          <div class="sched-day today" data-i="1">M</div>
+          <div class="sched-day" data-i="2">T</div>
+          <div class="sched-day" data-i="3">W</div>
+          <div class="sched-day" data-i="4">T</div>
+          <div class="sched-day" data-i="5">F</div>
+          <div class="sched-day" data-i="6">S</div>
+        </div>
+        <!-- SVG cursor -->
+        <svg id="sched-svg" width="18" height="26" viewBox="0 0 18 26"
+          style="position:absolute;top:0;left:0;z-index:10;opacity:0;pointer-events:none;
+                 transition:left .55s cubic-bezier(.4,0,.2,1),top .55s cubic-bezier(.4,0,.2,1),opacity .35s"
+          aria-hidden="true">
+          <path d="M0 0 L0 18 L4.5 13.5 L8 22 L10 21 L6.5 12.5 L13 12.5 Z" fill="#fff" opacity=".85"/>
+        </svg>
+        <div style="margin-top:.8rem;font-size:.6rem;font-family:'JetBrains Mono',monospace;
+                    letter-spacing:.1em;color:rgba(255,255,255,.28);text-transform:uppercase">
+          Active Days
+        </div>
+        <div class="sched-save" id="sched-save" aria-live="polite">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em">
+            SAVE PROTOCOL →
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PHILOSOPHY
+════════════════════════════════════════ -->
+<section id="philosophy" aria-label="The Nura Manifesto">
+  <div class="phil-texture" id="phil-tex" role="img" aria-hidden="true"></div>
+  <div class="phil-inner">
+    <div class="phil-tag">03 — The Nura Manifesto</div>
+    <div class="phil-contrast">
+      <div class="phil-q">
+        <strong>Modern medicine asks:</strong><br/><br/>
+        "What is wrong with you?"
+      </div>
+      <div class="phil-a reveal">
+        "We ask: what is <em>optimal</em> for you?"
+      </div>
+    </div>
+    <p class="phil-body">
+      The body is not a machine to fix — it is a system to <em>optimise</em>.
+      Every biological signal is an invitation to perform at the absolute frontier
+      of your potential. Nura exists at the convergence of clinical science and
+      the ancient intelligence encoded in your DNA.
+    </p>
+    <div class="phil-pillars">
+      <div class="phil-pillar reveal">
+        <div class="phil-pillar-num">01 — Biomarker Precision</div>
+        <div class="phil-pillar-title">Longitudinal Intelligence</div>
+        <div class="phil-pillar-text">400+ markers tracked over time, building a biological narrative unique to your physiology — not population averages.</div>
+      </div>
+      <div class="phil-pillar reveal" style="transition-delay:.13s">
+        <div class="phil-pillar-num">02 — Adaptive Protocols</div>
+        <div class="phil-pillar-title">Dynamic Calibration</div>
+        <div class="phil-pillar-text">Your regimen evolves with you. Each new data point refines the algorithm, continuously tightening efficacy margins.</div>
+      </div>
+      <div class="phil-pillar reveal" style="transition-delay:.26s">
+        <div class="phil-pillar-num">03 — Clinical Precision</div>
+        <div class="phil-pillar-title">Evidence Architecture</div>
+        <div class="phil-pillar-text">Every protocol is built on peer-reviewed science and validated clinical outcomes. No biohacking noise — only signal.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PROTOCOL STACK
+════════════════════════════════════════ -->
+<section id="protocol" aria-label="The Three Protocol Pillars">
+  <div class="protocol-header">
+    <div class="section-label" style="display:inline-block;margin-bottom:1rem">04 — The Three Pillars</div>
+    <h2 class="protocol-title">
+      Your Protocol, <em>Layered</em>
+    </h2>
+  </div>
+  <div class="protocol-stack">
+
+    <!-- Pillar 1 -->
+    <div class="protocol-card pc-1" id="pc1" aria-label="Pillar 1 — Genetic Blueprint">
+      <div class="pc-content">
+        <div class="pc-text">
+          <div class="pc-num">PILLAR 01 / 03</div>
+          <h3 class="pc-heading">Genetic <em>Blueprint</em></h3>
+          <p class="pc-desc">We sequence your epigenetic signature to map biological age, methylation patterns, and inherited resilience factors. This is the immutable bedrock of your protocol.</p>
+          <div class="pc-pill">🧬 Epigenomic Sequencing</div>
+        </div>
+        <div class="pc-visual" aria-hidden="true">
+          <svg class="pc-canvas" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <g class="helix-outer" style="transform-origin:120px 120px">
+              <ellipse cx="120" cy="120" rx="72" ry="72" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+              <ellipse cx="120" cy="120" rx="56" ry="56" fill="none" stroke="rgba(204,88,51,.38)" stroke-width="1.5" stroke-dasharray="9 5"/>
+              <circle cx="192" cy="120" r="6" fill="var(--clay)" opacity=".85"/>
+              <circle cx="48" cy="120" r="4" fill="rgba(255,255,255,.28)"/>
+            </g>
+            <g class="helix-inner" style="transform-origin:120px 120px">
+              <ellipse cx="120" cy="120" rx="38" ry="38" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2" stroke-dasharray="7 3"/>
+              <circle cx="158" cy="120" r="5" fill="rgba(255,255,255,.55)"/>
+              <circle cx="82" cy="120" r="5" fill="rgba(204,88,51,.65)"/>
+            </g>
+            <circle cx="120" cy="120" r="18" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+            <circle cx="120" cy="120" r="8" fill="var(--clay)" opacity=".75"/>
+            <text x="120" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="rgba(255,255,255,.35)" letter-spacing="1.5">EPIGENOMIC</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pillar 2 -->
+    <div class="protocol-card pc-2" id="pc2" aria-label="Pillar 2 — Cellular Mapping">
+      <div class="pc-content">
+        <div class="pc-text">
+          <div class="pc-num">PILLAR 02 / 03</div>
+          <h3 class="pc-heading">Cellular <em>Mapping</em></h3>
+          <p class="pc-desc">A laser-precision scan of your cellular landscape. Mitochondrial density, inflammation markers, and microbiome diversity are mapped and continually quantified.</p>
+          <div class="pc-pill">🔬 Deep Cellular Analysis</div>
+        </div>
+        <div class="pc-visual" aria-hidden="true">
+          <svg class="pc-canvas" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="gc"><rect x="28" y="28" width="184" height="184" rx="14"/></clipPath>
+              <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(204,88,51,0)"/>
+                <stop offset="50%" stop-color="rgba(204,88,51,.85)"/>
+                <stop offset="100%" stop-color="rgba(204,88,51,0)"/>
+              </linearGradient>
+            </defs>
+            <rect x="28" y="28" width="184" height="184" rx="14" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.09)" stroke-width="1"/>
+            <g clip-path="url(#gc)">
+              <g fill="none" stroke="rgba(255,255,255,.07)" stroke-width=".5">
+                <line x1="68" y1="28" x2="68" y2="212"/><line x1="108" y1="28" x2="108" y2="212"/>
+                <line x1="148" y1="28" x2="148" y2="212"/><line x1="188" y1="28" x2="188" y2="212"/>
+                <line x1="28" y1="68" x2="212" y2="68"/><line x1="28" y1="108" x2="212" y2="108"/>
+                <line x1="28" y1="148" x2="212" y2="148"/><line x1="28" y1="188" x2="212" y2="188"/>
+              </g>
+              <circle cx="48" cy="48" r="11" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>
+              <circle cx="88" cy="88" r="14" fill="rgba(204,88,51,.14)" stroke="rgba(204,88,51,.42)" stroke-width="1"/>
+              <circle cx="130" cy="52" r="9" fill="rgba(255,255,255,.07)"/>
+              <circle cx="172" cy="84" r="13" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.14)" stroke-width=".8"/>
+              <circle cx="58" cy="145" r="12" fill="rgba(204,88,51,.1)" stroke="rgba(204,88,51,.28)" stroke-width=".8"/>
+              <circle cx="174" cy="168" r="10" fill="rgba(255,255,255,.07)"/>
+              <circle cx="118" cy="172" r="15" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.11)" stroke-width="1"/>
+              <circle cx="74" cy="194" r="8" fill="rgba(204,88,51,.11)"/>
+              <rect class="scan-laser" x="28" y="-6" width="184" height="4" fill="url(#sg)" opacity=".9"/>
+            </g>
+            <text x="120" y="226" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="rgba(255,255,255,.3)" letter-spacing="1.5">CELL SCAN</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pillar 3 -->
+    <div class="protocol-card pc-3" id="pc3" aria-label="Pillar 3 — Cardiac Coherence">
+      <div class="pc-content">
+        <div class="pc-text">
+          <div class="pc-num">PILLAR 03 / 03</div>
+          <h3 class="pc-heading">Cardiac <em>Coherence</em></h3>
+          <p class="pc-desc">Continuous HRV monitoring and cardiac waveform analysis to calibrate your autonomic resilience, stress adaptation, and recovery architecture.</p>
+          <div class="pc-pill">❤️ Waveform Analytics</div>
+        </div>
+        <div class="pc-visual" aria-hidden="true">
+          <svg class="pc-canvas" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="200" rx="18" fill="rgba(0,0,0,.18)"/>
+            <g stroke="rgba(255,255,255,.055)" stroke-width=".5">
+              <line x1="0" y1="50" x2="240" y2="50"/>
+              <line x1="0" y1="100" x2="240" y2="100"/>
+              <line x1="0" y1="150" x2="240" y2="150"/>
+              <line x1="60" y1="0" x2="60" y2="200"/>
+              <line x1="120" y1="0" x2="120" y2="200"/>
+              <line x1="180" y1="0" x2="180" y2="200"/>
+            </g>
+            <path d="M0,100 L18,100 L26,100 L30,65 L34,100 L42,100 L48,22 L54,155 L60,100 L68,100 L72,78 L76,100 L86,100 L94,100 L98,65 L102,100 L110,100 L116,22 L122,155 L128,100 L136,100 L140,78 L144,100 L154,100 L162,100 L166,65 L170,100 L178,100 L184,22 L190,155 L196,100 L204,100 L208,78 L212,100 L240,100"
+              fill="none" stroke="rgba(255,255,255,.88)" stroke-width="2.2" stroke-linecap="round"
+              stroke-dasharray="600" class="ekg-line"/>
+            <path d="M0,100 L18,100 L26,100 L30,65 L34,100 L42,100 L48,22 L54,155 L60,100 L68,100 L72,78 L76,100 L86,100 L94,100 L98,65 L102,100 L110,100 L116,22 L122,155 L128,100 L136,100 L140,78 L144,100 L154,100 L162,100 L166,65 L170,100 L178,100 L184,22 L190,155 L196,100 L204,100 L208,78 L212,100 L240,100"
+              fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-linecap="round"/>
+            <text x="14" y="22" font-family="JetBrains Mono,monospace" font-size="7.5" fill="rgba(255,255,255,.28)" letter-spacing="1.5">HRV WAVEFORM</text>
+            <text x="176" y="22" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(255,255,255,.75)" letter-spacing=".5">72 BPM</text>
+            <circle cx="228" cy="16" r="5" fill="#22c55e" opacity=".95"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     MEMBERSHIP
+════════════════════════════════════════ -->
+<section id="membership" aria-label="Membership tiers">
+  <div class="mem-header">
+    <div class="section-label" style="display:inline-block;margin-bottom:1rem">05 — Access Tiers</div>
+    <h2 class="mem-title">Invest in your <em>biology</em></h2>
+    <p class="mem-sub">Three tiers. One mission: unlock what your biology is actually capable of.</p>
+  </div>
+  <div class="mem-grid">
+
+    <div class="mem-card mc-basic reveal">
+      <div class="mc-badge mc-badge-basic">Foundation</div>
+      <div class="mc-card-title" style="color:var(--charcoal)">Essential Audit</div>
+      <div class="mc-price" style="color:var(--charcoal)">
+        <span class="mc-currency">$</span>
+        <span class="mc-amount">149</span>
+        <span class="mc-period">/mo</span>
+      </div>
+      <ul class="mc-features" style="color:var(--charcoal)">
+        <li class="on">Quarterly biomarker panel</li>
+        <li class="on">Epigenetic age tracking</li>
+        <li class="on">Basic protocol recommendations</li>
+        <li>Advanced telemetry</li>
+        <li>1:1 clinician access</li>
+      </ul>
+      <button class="mc-btn mc-btn-basic" aria-label="Start Foundation plan"><span>Start Foundation →</span></button>
+    </div>
+
+    <div class="mem-card mc-perf reveal" style="transition-delay:.12s">
+      <div class="mc-pop-tag">Most Popular</div>
+      <div class="mc-badge mc-badge-perf">Performance</div>
+      <div class="mc-card-title">Full Spectrum</div>
+      <div class="mc-price">
+        <span class="mc-currency">$</span>
+        <span class="mc-amount">389</span>
+        <span class="mc-period">/mo</span>
+      </div>
+      <ul class="mc-features">
+        <li class="on">Monthly deep biomarker panel</li>
+        <li class="on">Real-time HRV monitoring</li>
+        <li class="on">Adaptive protocol engine</li>
+        <li class="on">Microbiome analysis</li>
+        <li>1:1 clinician access</li>
+      </ul>
+      <button class="mc-btn mc-btn-perf" aria-label="Begin Performance protocol"><span>Begin Protocol →</span></button>
+    </div>
+
+    <div class="mem-card mc-elite reveal" style="transition-delay:.24s">
+      <div class="mc-badge mc-badge-elite">Elite</div>
+      <div class="mc-card-title">Full Command</div>
+      <div class="mc-price">
+        <span class="mc-currency">$</span>
+        <span class="mc-amount">890</span>
+        <span class="mc-period">/mo</span>
+      </div>
+      <ul class="mc-features">
+        <li class="on">Weekly biomarker telemetry</li>
+        <li class="on">Continuous wearable integration</li>
+        <li class="on">Full epigenomic sequencing</li>
+        <li class="on">Longevity protocol stack</li>
+        <li class="on">Dedicated clinician — weekly</li>
+      </ul>
+      <button class="mc-btn mc-btn-elite" aria-label="Access Elite tier"><span>Access Elite →</span></button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Nura Health</div>
+        <div class="footer-tagline">Where biology becomes a precise, <em>living instrument</em>.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Science</div>
+        <ul class="footer-links">
+          <li><a href="#">Research Papers</a></li>
+          <li><a href="#">Biomarker Index</a></li>
+          <li><a href="#">Clinical Validation</a></li>
+          <li><a href="#">Methodology</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Protocol</div>
+        <ul class="footer-links">
+          <li><a href="#">Epigenomics</a></li>
+          <li><a href="#">Microbiome</a></li>
+          <li><a href="#">Cardiac Coherence</a></li>
+          <li><a href="#">Longevity Stack</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Nura</a></li>
+          <li><a href="#">Advisory Board</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Nura Health. All biological rights reserved.</div>
+      <div class="footer-status" role="status" aria-label="System status: operational">
+        <div class="status-dot"></div>
+        System Operational — All Streams Live
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+// ── CURSOR ──────────────────────────────
+const cur = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top = my + 'px';
+  trail.style.left = mx + 'px';
+  trail.style.top = my + 'px';
+});
+document.querySelectorAll('button, a, .feature-card, .mem-card, .phil-pillar').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cur.style.width = '22px'; cur.style.height = '22px';
+    trail.style.width = '50px'; trail.style.height = '50px';
+    trail.style.borderColor = 'var(--clay)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cur.style.width = '12px'; cur.style.height = '12px';
+    trail.style.width = '36px'; trail.style.height = '36px';
+    trail.style.borderColor = 'var(--moss)';
+  });
+});
+
+// ── NAVBAR SCROLL ────────────────────────
+const navInner = document.getElementById('nav-inner');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 80) navInner.classList.add('scrolled');
+  else navInner.classList.remove('scrolled');
+}, { passive: true });
+
+// ── GSAP INIT ────────────────────────────
+gsap.registerPlugin(ScrollTrigger);
+
+// Hero entrance
+const heroTl = gsap.timeline({ delay: 0.3 });
+heroTl
+  .to('#h-ey',   { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+  .to('#h-l1',   { opacity: 1, y: 0, duration: 0.95, ease: 'power3.out' }, '-=0.45')
+  .to('#h-l2',   { opacity: 1, y: 0, duration: 0.95, ease: 'power3.out' }, '-=0.58')
+  .to('#h-sub',  { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, '-=0.45')
+  .to('#h-act',  { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, '-=0.45')
+  .to('#h-stats',{ opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, '-=0.55');
+
+// Hero parallax
+gsap.to('#hero-bg', {
+  yPercent: 28, ease: 'none',
+  scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+});
+
+// Philosophy texture parallax
+gsap.to('#phil-tex', {
+  yPercent: 35, ease: 'none',
+  scrollTrigger: { trigger: '#philosophy', start: 'top bottom', end: 'bottom top', scrub: true }
+});
+
+// Scroll reveals
+document.querySelectorAll('.reveal').forEach(el => {
+  gsap.to(el, {
+    opacity: 1, y: 0, duration: 0.95, ease: 'power3.out',
+    scrollTrigger: { trigger: el, start: 'top 89%', once: true }
+  });
+});
+
+// Protocol sticky stack — card 1 degrades as card 2 enters
+gsap.to('#pc1', {
+  scale: 0.9, filter: 'blur(18px)', opacity: 0.45,
+  ease: 'none',
+  scrollTrigger: {
+    trigger: '#pc2',
+    start: 'top 80%',
+    end: 'top 20%',
+    scrub: true
+  }
+});
+// Card 2 degrades as card 3 enters
+gsap.to('#pc2', {
+  scale: 0.9, filter: 'blur(18px)', opacity: 0.45,
+  ease: 'none',
+  scrollTrigger: {
+    trigger: '#pc3',
+    start: 'top 80%',
+    end: 'top 20%',
+    scrub: true
+  }
+});
+
+// ── DIAGNOSTIC SHUFFLER ─────────────────
+const shuffleData = [
+  { label: 'Epigenetic Age', val: '34.2 yrs', fill: 68 },
+  { label: 'Microbiome Score', val: '8.7 / 10', fill: 87 },
+  { label: 'Cortisol Optimization', val: 'Optimal', fill: 92 }
+];
+const shufflerEl = document.getElementById('shuffler');
+let shuffleCards = [];
+
+shuffleData.forEach(d => {
+  const el = document.createElement('div');
+  el.className = 'shuffle-card';
+  el.innerHTML = `
+    <div class="shuffle-card-label">${d.label}</div>
+    <div class="shuffle-card-val">${d.val}</div>
+    <div class="shuffle-card-bar">
+      <div class="shuffle-card-fill" style="width:${d.fill}%"></div>
+    </div>`;
+  shufflerEl.appendChild(el);
+  shuffleCards.push(el);
+});
+
+function applyShufflePos() {
+  shuffleCards.forEach((c, i) => {
+    const len = shuffleCards.length;
+    const fromTop = (len - 1 - i);
+    c.style.top = (fromTop * 20) + 'px';
+    c.style.transform = `scale(${1 - fromTop * 0.04})`;
+    c.style.opacity = 1 - fromTop * 0.28;
+    c.style.zIndex = i;
+  });
+}
+applyShufflePos();
+setInterval(() => {
+  const last = shuffleCards.pop();
+  shuffleCards.unshift(last);
+  applyShufflePos();
+}, 3000);
+
+// ── TYPEWRITER ──────────────────────────
+const twMsgs = [
+  'Optimizing Circadian Rhythm...',
+  'Mapping Cortisol Waveform...',
+  'Analysing HRV Coherence...',
+  'Calibrating Sleep Architecture...',
+  'Synchronising Microbiome Feed...',
+  'Computing Biological Age Delta...',
+  'Tuning Autonomic Response...'
+];
+let twIdx = 0, twChar = 0, twDel = false;
+const twEl = document.getElementById('tw-text');
+
+function typeStep() {
+  const msg = twMsgs[twIdx];
+  if (!twDel) {
+    twChar++;
+    twEl.textContent = msg.slice(0, twChar);
+    if (twChar === msg.length) {
+      twDel = true;
+      setTimeout(typeStep, 1800);
+      return;
     }
-    </script>
+  } else {
+    twChar--;
+    twEl.textContent = msg.slice(0, twChar);
+    if (twChar === 0) {
+      twDel = false;
+      twIdx = (twIdx + 1) % twMsgs.length;
+    }
+  }
+  setTimeout(typeStep, twDel ? 36 : 68);
+}
+typeStep();
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
-    
-    <!-- Google APIs -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="https://apis.google.com/js/api.js" async defer></script>
-    <script src="https://checkout.razorpay.com/v1/checkout.js" async defer></script>
-    <script type="module" crossorigin src="/assets/index-Dyys81Yg.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/vendor-analytics-Dq7zjk8o.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-motion-BhHS9qVg.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-react-BHudsJig.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-DjcQ8gl7.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-recharts-B7RB4sSO.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-radix-DPbwXE3o.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-BPbZiZsz.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+// Metric fluctuation
+setInterval(() => {
+  document.getElementById('tw-v1').textContent = (79 + Math.random() * 9).toFixed(1);
+  document.getElementById('tw-v2').textContent = Math.floor(88 + Math.random() * 22) + 'ms';
+  document.getElementById('tw-v4').textContent = Math.floor(11 + Math.random() * 5);
+}, 2800);
+
+// ── SCHEDULER CURSOR ────────────────────
+const schedDays = document.querySelectorAll('.sched-day');
+const schedSave = document.getElementById('sched-save');
+const schedSvg  = document.getElementById('sched-svg');
+const schedDaysEl = document.getElementById('sched-days');
+
+let schedActive = [], schedStep = 0;
+let schedSeq = [1, 3, 5]; // Mon, Wed, Fri
+
+function schedCenter(el) {
+  const pr = schedDaysEl.getBoundingClientRect();
+  const r  = el.getBoundingClientRect();
+  return {
+    x: r.left - pr.left + r.width / 2 - 9,
+    y: r.top  - pr.top  + r.height / 2 - 13
+  };
+}
+
+function schedRun() {
+  if (schedStep === 0) {
+    // Appear near first day
+    const p = schedCenter(schedDays[0]);
+    schedSvg.style.left = (p.x - 20) + 'px';
+    schedSvg.style.top  = (p.y - 10) + 'px';
+    schedSvg.style.opacity = '1';
+    setTimeout(() => { schedStep = 1; schedRun(); }, 500);
+    return;
+  }
+  if (schedStep <= schedSeq.length) {
+    const dayEl = schedDays[schedSeq[schedStep - 1]];
+    const p = schedCenter(dayEl);
+    schedSvg.style.left = p.x + 'px';
+    schedSvg.style.top  = p.y + 'px';
+    setTimeout(() => {
+      dayEl.classList.add('active');
+      schedActive.push(schedSeq[schedStep - 1]);
+      schedStep++;
+      setTimeout(schedRun, 420);
+    }, 560);
+    return;
+  }
+  // Move to Save
+  const sR  = schedSave.getBoundingClientRect();
+  const pr  = schedDaysEl.getBoundingClientRect();
+  schedSvg.style.left = (sR.left - pr.left + sR.width / 2 - 9) + 'px';
+  schedSvg.style.top  = (sR.top  - pr.top  + sR.height / 2 - 13 + 52) + 'px';
+  setTimeout(() => {
+    schedSave.classList.add('active');
+    setTimeout(() => {
+      schedSvg.style.opacity = '0';
+      setTimeout(() => {
+        schedActive.forEach(i => schedDays[i].classList.remove('active'));
+        schedSave.classList.remove('active');
+        schedActive = [];
+        schedStep   = 0;
+        // Randomise next sequence (2–3 unique days)
+        const pool = [0,1,2,3,4,5,6];
+        schedSeq = pool.sort(() => Math.random() - .5).slice(0, 3);
+        setTimeout(schedRun, 1400);
+      }, 1200);
+    }, 550);
+  }, 680);
+}
+setTimeout(schedRun, 2200);
+</script>
+</body>
 </html>
