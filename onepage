@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kendall | Autonomous Systems & Cognitive Workflows</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans (Display), Geist (Premium Sans Body), JetBrains Mono (Tech) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for sleek professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Geist', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#05050A', /* Deep space premium black background */
+                            900: '#0B0B14', /* Systematic card background */
+                            800: '#121225', /* Subtle borders and elements */
+                        },
+                        brand: {
+                            primary: '#6366f1',    /* Dynamic Indigo Accent */
+                            secondary: '#0ea5e9',  /* High-voltage Sky Blue */
+                            accent: '#8b5cf6',     /* Premium Violet */
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float-slow': 'float 10s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Premium System Styling -->
+    <style>
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #05050A;
+            overflow-x: hidden;
+        }
+        
+        /* Moving tech grid backdrop */
+        .grid-backdrop {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 40%, #a5b4fc 75%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-cyan {
+            background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Systematic Glassmorphic Design Token */
+        .glass-card {
+            background: rgba(11, 11, 20, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Tactile Feedback Animation System */
+        .interactive-element {
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.2s ease;
+        }
+        .interactive-element:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+        .interactive-element:active {
+            transform: translateY(0px) scale(0.97);
+        }
+
+        /* Subtle interactive accenting for small items */
+        .interactive-btn-primary {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .interactive-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+        }
+        .interactive-btn-primary:active {
+            transform: translateY(0px) scale(0.98);
+        }
+
+        /* Range Slider UI Custom Override */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #121225;
+            height: 6px;
+            border-radius: 9999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #6366f1;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
+        }
+
+        /* Elegant scrollbar matching premium tech palette */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05050A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #121225;
+            border-radius: 999px;
+            border: 2px solid #05050A;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #25254d;
+        }
+
+        /* FAQ Accordion Styling */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+    </style>
+</head>
+<body class="text-slate-300 antialiased selection:bg-brand-primary/30 selection:text-white">
+
+    <!-- Subtle Premium Space Lighting Backdrop -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-48 right-1/4 w-[800px] h-[800px] bg-indigo-950/15 rounded-full filter blur-[180px] animate-pulse-slow"></div>
+        <div class="absolute bottom-24 -left-24 w-[700px] h-[700px] bg-sky-950/10 rounded-full filter blur-[180px] animate-float-slow"></div>
+    </div>
+
+    <!-- Active Structural Grid Background (48px multi-grid spacing) -->
+    <div class="fixed inset-0 grid-backdrop pointer-events-none z-0 opacity-40 select-none"></div>
+
+    <!-- Background Canvas for Real-Time Interactive Neural Nodes -->
+    <canvas id="neural-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-30"></canvas>
+
+    <!-- Header & Navigation Block -->
+    <header class="sticky top-0 z-50 w-full glass-card border-b border-white/5 transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Identity -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="relative w-8 h-8 flex items-center justify-center rounded-lg bg-gradient-to-tr from-brand-primary to-brand-secondary">
+                        <i class="fa-solid fa-brain text-white text-sm"></i>
+                        <span class="absolute inset-0 rounded-lg border border-white/30 animate-pulse"></span>
+                    </div>
+                    <span class="font-display font-extrabold text-xl tracking-wider text-white uppercase">
+                        Kendall<span class="text-brand-secondary">.</span>
+                    </span>
+                </div>
+
+                <!-- Technical Monospace Core Navigation -->
+                <nav class="hidden md:flex items-center gap-8 font-mono text-[11px] uppercase tracking-widest">
+                    <a href="#services" class="text-slate-400 hover:text-white transition-colors duration-200">/ Capabilities</a>
+                    <a href="#solutions" class="text-slate-400 hover:text-white transition-colors duration-200">/ Sandbox</a>
+                    <a href="#roi-calculator" class="text-slate-400 hover:text-white transition-colors duration-200">/ Impact Engine</a>
+                    <a href="#case-studies" class="text-slate-400 hover:text-white transition-colors duration-200 flex items-center gap-2">
+                        <span class="inline-block w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                        Case Logs
+                    </a>
+                    <a href="#pricing" class="text-slate-400 hover:text-white transition-colors duration-200">/ Pricing</a>
+                    <a href="#faq" class="text-slate-400 hover:text-white transition-colors duration-200">/ FAQ</a>
+                </nav>
+
+                <!-- Tactical Header CTA -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#contact-form" class="interactive-btn-primary px-5 py-2.5 bg-white text-space-950 font-display font-extrabold text-xs uppercase tracking-widest rounded-lg flex items-center gap-2">
+                        <span>Get AI Audit</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Trigger Menu -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-lg text-slate-400 hover:text-white hover:bg-space-900 focus:outline-none transition-colors duration-200" aria-label="Toggle Menu">
+                        <i id="menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Responsive Mobile Navigation Layer -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-white/5 absolute left-0 w-full px-6 py-8 space-y-4">
+            <a href="#services" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5">/ Capabilities</a>
+            <a href="#solutions" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5">/ Sandbox</a>
+            <a href="#roi-calculator" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5">/ Impact Engine</a>
+            <a href="#case-studies" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-emerald-400 hover:text-emerald-300 hover:bg-white/5">Case Logs</a>
+            <a href="#pricing" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5">/ Pricing</a>
+            <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5">/ FAQ</a>
+            <div class="pt-4 border-t border-white/5">
+                <a href="#contact-form" class="mobile-nav-link block w-full text-center px-4 py-3.5 rounded-lg bg-brand-primary text-white font-bold text-xs uppercase tracking-widest">
+                    Request AI Audit
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Asymmetric layout, Generous py-32 Spacing) -->
+    <section class="relative min-h-[calc(100vh-80px)] flex items-center justify-center py-32 z-10 px-6 sm:px-8">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            
+            <!-- Left Asymmetric Grid: Headline and Strategic Message -->
+            <div class="lg:col-span-7 flex flex-col space-y-8 text-center lg:text-left">
+                <!-- Monospace Structural Badge -->
+                <div class="inline-flex items-center justify-center lg:justify-start">
+                    <span class="font-mono inline-flex items-center gap-2 px-4 py-2 rounded-full bg-space-900 border border-white/10 text-brand-secondary text-[11px] uppercase tracking-widest">
+                        <span class="inline-block w-1.5 h-1.5 bg-brand-primary rounded-full animate-pulse"></span>
+                        OPERATIONAL COGNITIVE ENGINEERING
+                    </span>
+                </div>
+
+                <!-- Main Massive Typography Scale Headline -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[1.05] text-gradient">
+                    We Engineer<br/>
+                    <span class="text-gradient-cyan">Autonomous Systems</span><br/>
+                    For Complex Teams
+                </h1>
+
+                <!-- Body copy set in Geist -->
+                <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    Kendall integrates enterprise-grade LLM logic, custom agent orchestrations, and proprietary multi-modal data streams directly into your system core. Turn legacy overhead into raw compute.
+                </p>
+
+                <!-- Tactile CTAs with specific physics -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#contact-form" class="interactive-btn-primary w-full sm:w-auto px-8 py-4 bg-brand-primary text-white font-semibold rounded-lg flex items-center justify-center gap-3 text-xs uppercase tracking-widest">
+                        <span>Deploy Custom Agents</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                    <a href="#roi-calculator" class="interactive-btn-primary w-full sm:w-auto px-8 py-4 bg-space-900 hover:bg-space-800 border border-white/10 text-white font-semibold rounded-lg flex items-center justify-center gap-3 text-xs uppercase tracking-widest">
+                        <i class="fa-solid fa-calculator text-brand-secondary"></i>
+                        <span>Calculate Impact</span>
+                    </a>
+                </div>
+
+                <!-- Social Proof Metrics -->
+                <div class="pt-12 border-t border-white/5 grid grid-cols-3 gap-6 max-w-lg mx-auto lg:mx-0">
+                    <div>
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">94%</p>
+                        <p class="font-mono text-[9px] text-slate-500 uppercase tracking-widest mt-1">Manual Labor Offset</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">3.2M+</p>
+                        <p class="font-mono text-[9px] text-slate-500 uppercase tracking-widest mt-1">API Executions/Mo</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">4.8 Wks</p>
+                        <p class="font-mono text-[9px] text-slate-500 uppercase tracking-widest mt-1">Avg Deployment Gap</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Asymmetric Grid: Tactical Code & Automation Visualizer -->
+            <div class="lg:col-span-5 relative flex justify-center items-center">
+                <div class="relative w-full max-w-[440px] rounded-2xl glass-card flex flex-col justify-between p-6 shadow-2xl border-white/10 animate-float-slow overflow-hidden">
+                    
+                    <!-- Terminal Top Bar -->
+                    <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                            <span class="text-[10px] font-mono text-emerald-400">KENDALL_ENGINE_CORE_v5.0</span>
+                        </div>
+                        <i class="fa-solid fa-signal text-xs text-slate-600"></i>
+                    </div>
+
+                    <!-- Pipeline Visual Engine -->
+                    <div class="my-6 space-y-4 text-left font-mono text-xs">
+                        <div class="p-3 bg-space-950/80 rounded-lg border border-white/5 space-y-2">
+                            <div class="flex justify-between text-[11px] text-slate-400 font-semibold">
+                                <span class="text-brand-secondary">SOURCE_PIPELINE.py</span>
+                                <span class="text-slate-500">[SYSTEM_ACTIVE]</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-space-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-primary to-brand-secondary rounded-full w-4/5 animate-pulse"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-2 text-slate-400 text-[11px]">
+                            <span class="text-brand-primary">&gt;</span>
+                            <p class="leading-relaxed">Synchronizing vector embeddings with private data pool...</p>
+                        </div>
+                        
+                        <div class="flex items-start gap-2 text-emerald-400 bg-emerald-950/10 px-2 py-1.5 rounded border border-emerald-900/30 text-[11px]">
+                            <span class="font-bold">&gt;</span>
+                            <p class="leading-relaxed">Core system logic aligned. Operational locks secure.</p>
+                        </div>
+
+                        <!-- Mini Monospace Snippet -->
+                        <div class="p-3 bg-space-950/40 rounded-lg border border-white/5 text-[10px] text-slate-500 space-y-1">
+                            <p class="text-brand-primary"><span class="text-slate-400">def</span> init_agent():</p>
+                            <p class="pl-4">agent = KendallCoreRouter(secure=True)</p>
+                            <p class="pl-4">return agent.deploy()</p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom process box -->
+                    <div class="bg-space-950/80 rounded-xl p-4 border border-white/5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2 bg-brand-primary/10 rounded-lg text-brand-primary">
+                                <i class="fa-solid fa-chart-line text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[9px] uppercase tracking-widest font-mono text-slate-500">EFFICIENCY GAINS</p>
+                                <p class="text-xs font-semibold text-white">+412% over legacy</p>
+                            </div>
+                        </div>
+                        <span class="text-[9px] font-mono font-semibold text-slate-400 bg-white/5 px-2.5 py-1 rounded-full border border-white/5">SECURE_SSL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: SaaS Product Mockup Showcase (Inspired by FocusAI) -->
+    <section class="relative pb-32 pt-10 z-10 px-6 sm:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card rounded-2xl sm:rounded-[2rem] border-white/10 p-2 sm:p-4 shadow-[0_20px_50px_rgba(99,102,241,0.1)] relative overflow-hidden group">
+                <!-- Mac style dots -->
+                <div class="absolute top-6 left-6 flex gap-2 z-20 hidden sm:flex">
+                    <div class="w-3 h-3 rounded-full bg-slate-600/50"></div>
+                    <div class="w-3 h-3 rounded-full bg-slate-600/50"></div>
+                    <div class="w-3 h-3 rounded-full bg-slate-600/50"></div>
+                </div>
+                
+                <!-- Faux App UI -->
+                <div class="bg-[#08080C] rounded-xl sm:rounded-3xl border border-white/5 w-full h-[350px] sm:h-[550px] overflow-hidden flex relative">
+                    
+                    <!-- Sidebar Faux -->
+                    <div class="hidden sm:flex w-64 border-r border-white/5 flex-col bg-space-950/80">
+                        <div class="p-6 pb-2">
+                            <div class="flex items-center gap-3 mb-10">
+                                <div class="w-6 h-6 rounded border border-brand-primary/30 bg-brand-primary/10 flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-brand-primary"></div>
+                                </div>
+                                <div class="h-3 w-20 bg-white/10 rounded"></div>
+                            </div>
+                        </div>
+                        <div class="px-4 space-y-2">
+                            <div class="h-10 w-full bg-white/5 border border-white/5 rounded-lg flex items-center px-3 gap-3">
+                                <div class="w-4 h-4 rounded bg-brand-primary/80"></div>
+                                <div class="h-2 w-16 bg-white/30 rounded"></div>
+                            </div>
+                            <div class="h-10 w-full hover:bg-white/5 rounded-lg flex items-center px-3 gap-3 transition">
+                                <div class="w-4 h-4 rounded bg-white/10"></div>
+                                <div class="h-2 w-20 bg-white/10 rounded"></div>
+                            </div>
+                            <div class="h-10 w-full hover:bg-white/5 rounded-lg flex items-center px-3 gap-3 transition">
+                                <div class="w-4 h-4 rounded bg-white/10"></div>
+                                <div class="h-2 w-12 bg-white/10 rounded"></div>
+                            </div>
+                        </div>
+                        <div class="mt-auto p-4 border-t border-white/5">
+                            <div class="h-10 w-full bg-space-900 rounded-lg flex items-center px-3 gap-3">
+                                <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-brand-primary to-brand-accent"></div>
+                                <div class="h-2 w-16 bg-white/20 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Workspace Area -->
+                    <div class="flex-1 flex flex-col relative overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-primary/5 via-transparent to-transparent">
+                        <!-- Top nav Faux -->
+                        <div class="h-16 border-b border-white/5 flex items-center justify-between px-6 sm:px-10">
+                            <div class="h-3 w-32 bg-white/5 rounded hidden sm:block"></div>
+                            <div class="flex gap-4">
+                                <div class="h-8 w-24 bg-white/5 rounded-lg hidden sm:block"></div>
+                                <div class="h-8 w-8 bg-brand-primary/20 rounded-lg border border-brand-primary/30 flex items-center justify-center">
+                                    <div class="w-3 h-3 rounded-full bg-brand-primary animate-pulse"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Content Grid Faux -->
+                        <div class="p-6 sm:p-10 flex-1 flex flex-col gap-6">
+                            <div class="h-6 w-48 bg-white/10 rounded"></div>
+                            
+                            <!-- Graph Faux -->
+                            <div class="h-40 w-full border border-white/5 rounded-xl bg-space-950/50 flex items-end px-6 pb-6 gap-2">
+                                <div class="w-full bg-brand-primary/20 rounded-t h-[30%] hover:h-[35%] transition-all duration-500 relative"><div class="absolute -top-1 left-0 w-full h-1 bg-brand-primary"></div></div>
+                                <div class="w-full bg-brand-primary/30 rounded-t h-[50%] hover:h-[55%] transition-all duration-500 relative"><div class="absolute -top-1 left-0 w-full h-1 bg-brand-primary"></div></div>
+                                <div class="w-full bg-brand-secondary/40 rounded-t h-[80%] hover:h-[85%] transition-all duration-500 relative"><div class="absolute -top-1 left-0 w-full h-1 bg-brand-secondary"></div></div>
+                                <div class="w-full bg-brand-secondary/60 rounded-t h-[60%] hover:h-[65%] transition-all duration-500 relative"><div class="absolute -top-1 left-0 w-full h-1 bg-brand-secondary"></div></div>
+                                <div class="w-full bg-brand-primary/80 rounded-t h-[95%] hover:h-[100%] transition-all duration-500 relative"><div class="absolute -top-1 left-0 w-full h-1 bg-brand-primary"></div></div>
+                                <div class="w-full bg-brand-primary/40 rounded-t h-[70%] hover:h-[75%] transition-all duration-500 relative"><div class="absolute -top-1 left-0 w-full h-1 bg-brand-primary"></div></div>
+                            </div>
+                            
+                            <!-- Rows Faux -->
+                            <div class="space-y-3">
+                                <div class="h-12 w-full border border-white/5 bg-white/[0.02] rounded-lg flex items-center px-4 gap-4">
+                                    <div class="w-3 h-3 rounded-full bg-emerald-500/50 border border-emerald-500"></div>
+                                    <div class="h-2 w-1/4 bg-white/10 rounded"></div>
+                                    <div class="h-2 w-16 bg-white/5 rounded ml-auto"></div>
+                                </div>
+                                <div class="h-12 w-full border border-white/5 bg-white/[0.02] rounded-lg flex items-center px-4 gap-4">
+                                    <div class="w-3 h-3 rounded-full bg-amber-500/50 border border-amber-500"></div>
+                                    <div class="h-2 w-1/3 bg-white/10 rounded"></div>
+                                    <div class="h-2 w-16 bg-white/5 rounded ml-auto"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gradient Fade Overlay -->
+                        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#08080C] to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Capabilities Section (Asymmetric Grid Layout avoiding AI-slop card uniformity) -->
+    <section id="services" class="relative py-32 z-10 bg-space-900/40 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-brand-primary font-mono text-[11px] uppercase tracking-widest font-bold">CORE CAPABILITIES</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl mt-3 text-gradient">
+                    Technical Integration Spectrum
+                </h2>
+                <p class="text-slate-400 mt-4 leading-relaxed font-light text-base">
+                    We bypass high-level buzzwords to build deterministic architecture. We write low-level code, optimize private parameters, and measure absolute cash recovery.
+                </p>
+            </div>
+
+            <!-- Dynamic Asymmetric Grid Structure: Highlighted 2-col visual weight card to break uniformity -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- FEATURED CAPABILITY CARD (Takes 7 cols for asymmetric priority) -->
+                <div class="lg:col-span-7 glass-card interactive-element rounded-2xl p-8 sm:p-10 flex flex-col justify-between group">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-space-950 border border-white/10 flex items-center justify-center text-brand-primary text-xl group-hover:text-white group-hover:bg-brand-primary transition-all duration-300">
+                                <i class="fa-solid fa-bezier-curve"></i>
+                            </div>
+                            <span class="font-mono text-[9px] text-brand-primary uppercase tracking-widest font-bold bg-brand-primary/10 px-3 py-1 rounded border border-brand-primary/20">FLAGSHIP FRAMEWORK</span>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="font-display font-bold text-2xl text-white">Autonomous Agentic Workflows</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed font-light">
+                                We design and ship custom multi-tier reasoning agent models that communicate smoothly across APIs, secure direct data manipulation, and execute system corrections in real-time. Turn human document bottlenecks into automated background processes.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-white/5 pt-8 mt-8 text-xs font-mono text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-[10px] text-brand-secondary"></i>
+                            <span>Auto SQL query engine mapping</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-[10px] text-brand-secondary"></i>
+                            <span>ERP & Legacy database bridges</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Custom Fine-Tuning (Takes 5 cols) -->
+                <div class="lg:col-span-5 glass-card interactive-element rounded-2xl p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-space-950 border border-white/10 flex items-center justify-center text-brand-secondary text-xl mb-6 group-hover:text-white group-hover:bg-brand-secondary transition-all duration-300">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Model Fine-Tuning</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed font-light mb-6">
+                            Construct isolated domain models tailored entirely to proprietary technical processes. Retain pure corporate privacy while boosting execution speeds.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 border-t border-white/5 pt-5 text-xs font-mono text-slate-500">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-code text-[10px] text-brand-primary"></i> Custom Llama-3 parameter tuning</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-code text-[10px] text-brand-primary"></i> Sub-100ms processing rates</li>
+                    </ul>
+                </div>
+
+                <!-- CARD 3: Next-Gen RAG (Takes 5 cols) -->
+                <div class="lg:col-span-5 glass-card interactive-element rounded-2xl p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-space-950 border border-white/10 flex items-center justify-center text-brand-accent text-xl mb-6 group-hover:text-white group-hover:bg-brand-accent transition-all duration-300">
+                            <i class="fa-regular fa-folder-open"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">High-Density RAG</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed font-light mb-6">
+                            Unify disorganized, complex unstructured manuals, scan files, and contracts using deep metadata chunking techniques to remove model hallucinations.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 border-t border-white/5 pt-5 text-xs font-mono text-slate-500">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-code text-[10px] text-brand-accent"></i> Milvus/Qdrant scale clusters</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-code text-[10px] text-brand-accent"></i> Adaptive context-window mapping</li>
+                    </ul>
+                </div>
+
+                <!-- FEATURED CARD 4: Conversational Systems (Takes 7 cols for asymmetric priority) -->
+                <div class="lg:col-span-7 glass-card interactive-element rounded-2xl p-8 sm:p-10 flex flex-col justify-between group">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-space-950 border border-white/10 flex items-center justify-center text-emerald-400 text-xl group-hover:text-white group-hover:bg-emerald-500 transition-all duration-300">
+                                <i class="fa-solid fa-microphone"></i>
+                            </div>
+                            <span class="font-mono text-[9px] text-emerald-400 uppercase tracking-widest font-bold bg-emerald-400/10 px-3 py-1 rounded border border-emerald-400/20">LOW LATENCY AUDIO</span>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="font-display font-bold text-2xl text-white">Conversational Voice & Interface Systems</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed font-light">
+                                Align real-time customer channels with ultra-responsive, policy-bound voice and messaging agents. Our setups utilize sub-second pipelines that understand structural jargon, route requests accurately, and preserve comprehensive data logs.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-white/5 pt-8 mt-8 text-xs font-mono text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-[10px] text-emerald-400"></i>
+                            <span>Sub-second audio synthesis loops</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-[10px] text-emerald-400"></i>
+                            <span>Strict deterministic guardrail logic</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sandbox Simulation Area (No typical floating blobs or laptop visual templates) -->
+    <section id="solutions" class="relative py-32 z-10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Left Details Content -->
+                <div class="lg:col-span-5 flex flex-col space-y-6">
+                    <span class="text-brand-secondary font-mono text-[11px] uppercase tracking-widest font-bold flex items-center gap-2">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        COGNITIVE SANDBOX ENVIRONMENT
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-gradient">
+                        Interact with the Kendall Intelligence Layer
+                    </h2>
+                    <p class="text-slate-400 leading-relaxed font-light text-base">
+                        Experience a real-time, sandbox preview of <strong>Kendall Concierge</strong>. Test how our automated agents parse procedural guidelines, route active commands, and layout technical structures.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 flex items-center justify-center w-5 h-5 rounded-md bg-brand-primary/10 text-brand-primary border border-brand-primary/20">
+                                <i class="fa-solid fa-check text-[10px]"></i>
+                            </div>
+                            <p class="text-sm text-slate-300">Instant structured replies generated from vector parameters</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 flex items-center justify-center w-5 h-5 rounded-md bg-brand-primary/10 text-brand-primary border border-brand-primary/20">
+                                <i class="fa-solid fa-check text-[10px]"></i>
+                            </div>
+                            <p class="text-sm text-slate-300">Simulates automatic API and pipeline routing logic</p>
+                        </div>
+                    </div>
+
+                    <!-- Tactical Prompt Options -->
+                    <div class="pt-4">
+                        <p class="font-mono text-[10px] text-slate-500 uppercase tracking-widest font-bold mb-3">Select System Directive:</p>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="sendPresetPrompt('What AI technologies do you specialize in?')" class="interactive-btn-primary px-3.5 py-2 bg-space-900 hover:bg-space-800 border border-white/5 hover:border-white/15 text-xs text-slate-300 font-medium rounded-lg transition-all font-mono">
+                                Technical Stack?
+                            </button>
+                            <button onclick="sendPresetPrompt('How quickly can we deploy our first integration?')" class="interactive-btn-primary px-3.5 py-2 bg-space-900 hover:bg-space-800 border border-white/5 hover:border-white/15 text-xs text-slate-300 font-medium rounded-lg transition-all font-mono">
+                                Integration Timelines?
+                            </button>
+                            <button onclick="sendPresetPrompt('Can you generate an automation strategy example?')" class="interactive-btn-primary px-3.5 py-2 bg-space-900 hover:bg-space-800 border border-white/5 hover:border-white/15 text-xs text-slate-300 font-medium rounded-lg transition-all font-mono">
+                                Action Plan Sample?
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Interactive Chat Console -->
+                <div class="lg:col-span-7">
+                    <div class="glass-card rounded-2xl border-white/10 flex flex-col h-[520px] overflow-hidden shadow-2xl relative">
+                        <!-- Console Header -->
+                        <div class="px-6 py-4 border-b border-white/5 flex items-center justify-between bg-space-950/80">
+                            <div class="flex items-center gap-3">
+                                <div class="relative">
+                                    <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-brand-primary to-brand-secondary flex items-center justify-center text-white">
+                                        <i class="fa-solid fa-robot text-sm"></i>
+                                    </div>
+                                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-space-950 rounded-full"></span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm">Kendall Concierge</h4>
+                                    <span class="text-[9px] text-emerald-400 font-mono tracking-widest uppercase">STATUS: SYSTEM_LIVE</span>
+                                </div>
+                            </div>
+                            <span class="text-[9px] font-mono text-slate-500 bg-white/5 px-2.5 py-1 rounded border border-white/5">AGENT_ID: v5.2</span>
+                        </div>
+
+                        <!-- Chat Output -->
+                        <div id="chat-messages" class="flex-1 p-6 overflow-y-auto space-y-4 text-sm font-sans">
+                            <!-- Baseline System Message -->
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-brand-primary/10 border border-brand-primary/25 flex items-center justify-center text-brand-primary flex-shrink-0 text-xs">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <div class="bg-space-900 border border-white/5 px-4 py-3 rounded-xl max-w-[85%] text-slate-300 leading-relaxed font-light">
+                                    Console online. I am Kendall's active simulated layer. Ask me about system deployment variables, data schema rules, or initiate one of the predefined prompts on the left.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Response Thinking Loader -->
+                        <div id="typing-indicator" class="hidden px-6 py-3 bg-space-950/80 flex items-center gap-3 border-t border-white/5">
+                            <span class="text-xs font-mono text-slate-500">Concierge processing</span>
+                            <div class="flex gap-1">
+                                <span class="w-1.5 h-1.5 bg-brand-primary rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+                                <span class="w-1.5 h-1.5 bg-brand-primary rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                                <span class="w-1.5 h-1.5 bg-brand-primary rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+                            </div>
+                        </div>
+
+                        <!-- Console Input Interface -->
+                        <form id="chat-form" class="p-4 border-t border-white/5 bg-space-950/90 flex items-center gap-3">
+                            <input type="text" id="chat-input" required placeholder="Query our agency integration framework..." class="flex-1 bg-space-900 border border-white/5 focus:border-brand-primary/30 text-white rounded-lg px-4 py-3.5 focus:outline-none transition-all text-sm font-sans placeholder-slate-500">
+                            <button type="submit" class="interactive-btn-primary px-5 py-3.5 bg-brand-primary hover:bg-brand-primary/95 text-white rounded-lg font-bold flex items-center justify-center gap-2">
+                                <span class="hidden sm:inline text-xs uppercase tracking-widest font-display">Transmit</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI & Savings Calculator Section (Structured base grids, premium inputs) -->
+    <section id="roi-calculator" class="relative py-32 z-10 bg-space-900/40 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-brand-secondary font-mono text-[11px] uppercase tracking-widest font-bold">FINANCIAL BENCHMARKS</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-gradient mt-3">
+                    Calculate Your Automation Recoup
+                </h2>
+                <p class="text-slate-400 mt-4 leading-relaxed font-light text-base">
+                    Adjust organizational parameters below to instantly calculate how offloading repetitive workflows to autonomous code converts directly into annual cash-flow recovery.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                <!-- Parameters Control Card -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-8 border-white/10 flex flex-col justify-between space-y-8">
+                    <h3 class="font-display font-bold text-lg text-white">Input Team Parameters</h3>
+                    
+                    <!-- Parameter 1: Task Hours -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <label for="hours-slider" class="text-sm font-semibold text-slate-300">Repetitive Tasks per Employee (weekly)</label>
+                            <span class="text-brand-secondary font-mono font-bold text-lg"><span id="hours-val">15</span> hrs</span>
+                        </div>
+                        <input type="range" id="hours-slider" min="5" max="40" value="15" class="w-full" aria-label="Repetitive Tasks per Employee">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>5 hrs</span>
+                            <span>20 hrs</span>
+                            <span>40/hrs Max</span>
+                        </div>
+                    </div>
+
+                    <!-- Parameter 2: Team Size -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <label for="team-slider" class="text-sm font-semibold text-slate-300">Affected Team Size</label>
+                            <span class="text-brand-secondary font-mono font-bold text-lg"><span id="team-val">10</span> staff</span>
+                        </div>
+                        <input type="range" id="team-slider" min="1" max="100" value="10" class="w-full" aria-label="Affected Team Size">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>1 member</span>
+                            <span>50 members</span>
+                            <span>100 Max</span>
+                        </div>
+                    </div>
+
+                    <!-- Parameter 3: Hourly Rate -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <label for="labor-slider" class="text-sm font-semibold text-slate-300">Blended Employee Labor Cost (Hourly)</label>
+                            <span class="text-brand-secondary font-mono font-bold text-lg">$<span id="labor-val">45</span>/hr</span>
+                        </div>
+                        <input type="range" id="labor-slider" min="20" max="150" value="45" class="w-full" aria-label="Hourly Labor Rate">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>$20</span>
+                            <span>$85</span>
+                            <span>$150/hr</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategic Return Display Card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-primary/10 via-brand-secondary/5 to-transparent rounded-2xl filter blur-xl"></div>
+                    <div class="relative glass-card rounded-2xl p-8 border-brand-primary/20 h-full flex flex-col justify-between space-y-8 bg-space-950/85">
+                        <div>
+                            <span class="text-[10px] font-mono uppercase font-bold tracking-widest text-brand-primary bg-brand-primary/10 px-3 py-1 rounded border border-brand-primary/20">CALCULATED YIELD</span>
+                            <h3 class="font-display font-bold text-xl text-white mt-4">Estimated Return Margin</h3>
+                            <p class="text-slate-500 text-xs mt-1 leading-relaxed">Conservatively computed with a model processing efficiency factor of 80% task offloading.</p>
+                        </div>
+
+                        <!-- Live Values -->
+                        <div class="space-y-6">
+                            <div>
+                                <p class="text-[10px] text-slate-500 uppercase tracking-widest font-mono font-bold">Estimated Annual Savings</p>
+                                <p class="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-gradient mt-1" id="savings-output">$0</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/5">
+                                <div>
+                                    <p class="text-[9px] text-slate-500 uppercase tracking-widest font-mono font-bold">Monthly Hours Freed</p>
+                                    <p class="font-display font-bold text-lg text-white mt-1" id="hours-freed-output">0 hrs</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9px] text-slate-500 uppercase tracking-widest font-mono font-bold">Est. Automation ROI</p>
+                                    <p class="font-display font-bold text-lg text-emerald-400 mt-1">11.4x</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Submit Anchor -->
+                        <a href="#contact-form" class="interactive-btn-primary w-full py-4 bg-white hover:bg-slate-100 text-space-950 font-bold rounded-lg text-center text-xs uppercase tracking-widest font-display block">
+                            Secure Savings Engine
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: SaaS Pricing Section -->
+    <section id="pricing" class="relative py-32 z-10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-brand-primary font-mono text-[11px] uppercase tracking-widest font-bold">DEPLOYMENT TIERS</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-gradient mt-3">
+                    Simple, Transparent Architecture Pricing
+                </h2>
+                <p class="text-slate-400 mt-4 leading-relaxed font-light text-base">
+                    Scale your cognitive logic systems on predictable infrastructure paths.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Starter Tier -->
+                <div class="glass-card rounded-3xl p-8 border-white/5 flex flex-col hover:border-white/15 transition-colors">
+                    <h3 class="font-display font-bold text-xl text-white">Sandbox</h3>
+                    <div class="mt-4 mb-8">
+                        <span class="text-4xl font-display font-black text-white">$0</span>
+                        <span class="text-slate-500 text-sm font-mono">/ forever</span>
+                    </div>
+                    <ul class="space-y-4 text-sm text-slate-400 mb-8 flex-1">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> 1 Active Automated Agent</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Standard execution speed</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Community API access</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> 100 API calls / month</li>
+                    </ul>
+                    <a href="#contact-form" class="w-full py-3.5 rounded-lg border border-white/10 text-center text-white hover:bg-white/5 transition font-semibold text-xs uppercase tracking-widest font-display">Test Environment</a>
+                </div>
+
+                <!-- Professional Tier (Highlighted) -->
+                <div class="glass-card rounded-3xl p-8 border-brand-primary/40 relative flex flex-col bg-space-950/90 shadow-[0_0_50px_rgba(99,102,241,0.15)] transform md:-translate-y-4">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg">
+                        Production Ready
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white">Growth Engine</h3>
+                    <div class="mt-4 mb-8">
+                        <span class="text-4xl font-display font-black text-white">$499</span>
+                        <span class="text-slate-500 text-sm font-mono">/ month</span>
+                    </div>
+                    <ul class="space-y-4 text-sm text-slate-300 mb-8 flex-1">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-secondary"></i> Unlimited Active Agents</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-secondary"></i> Priority sub-100ms routing</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-secondary"></i> Private RAG database nodes</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-secondary"></i> Direct Slack/ERP hooks</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-secondary"></i> Email support SLA</li>
+                    </ul>
+                    <a href="#contact-form" class="w-full py-3.5 rounded-lg bg-brand-primary hover:bg-brand-primary/90 text-center text-white transition font-semibold text-xs uppercase tracking-widest font-display shadow-lg shadow-brand-primary/25">Deploy Pipeline</a>
+                </div>
+
+                <!-- Enterprise Tier -->
+                <div class="glass-card rounded-3xl p-8 border-white/5 flex flex-col hover:border-white/15 transition-colors">
+                    <h3 class="font-display font-bold text-xl text-white">Enterprise Core</h3>
+                    <div class="mt-4 mb-8">
+                        <span class="text-4xl font-display font-black text-white">Custom</span>
+                        <span class="text-slate-500 text-sm font-mono">/ volume contract</span>
+                    </div>
+                    <ul class="space-y-4 text-sm text-slate-400 mb-8 flex-1">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-slate-300"></i> Fine-tuned LLM local models</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-slate-300"></i> Dedicated engineering pod</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-slate-300"></i> On-premise VPC deployment</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-slate-300"></i> SOC2 & HIPAA compliance</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-slate-300"></i> 24/7 Phone SLA</li>
+                    </ul>
+                    <a href="#contact-form" class="w-full py-3.5 rounded-lg border border-white/10 text-center text-white hover:bg-white/5 transition font-semibold text-xs uppercase tracking-widest font-display">Contact Architects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section (Asymmetric layout visual depth) -->
+    <section id="case-studies" class="relative py-32 z-10 bg-space-900/40 border-t border-white/5">
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Multi-step discovery questionnaire form (Custom layout, high visual interest) -->
+    <section id="contact-form" class="relative py-32 z-10 bg-space-900/40 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-primary font-mono text-[11px] uppercase tracking-widest font-bold">STRATEGIC ANALYSIS</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-gradient mt-3">
+                    Request an Integration Blueprint
+                </h2>
+                <p class="text-slate-400 mt-4 leading-relaxed font-light text-base">
+                    Outline your current manual process friction below. Our technical engineering division will map a custom conceptual solution for your workflow.
+                </p>
+            </div>
+
+            <!-- Questionnaire Core Box -->
+            <div class="glass-card rounded-2xl border-white/10 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+                <!-- Top Progress Tracking -->
+                <div class="flex items-center justify-between mb-8">
+                    <span class="text-xs font-mono text-slate-500 uppercase tracking-widest font-semibold" id="form-step-indicator">Step 1 of 3: Company Details</span>
+                    <div class="w-24 h-1.5 bg-space-800 rounded-full overflow-hidden">
+                        <div id="form-progress" class="h-full bg-brand-primary transition-all duration-300 w-1/3"></div>
+                    </div>
+                </div>
+
+                <form id="discovery-form" class="space-y-8">
+                    <!-- Step 1 Details -->
+                    <div id="form-step-1" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="client-name" class="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2 font-mono">Contact Name</label>
+                                <input type="text" id="client-name" required placeholder="John Doe" class="w-full bg-space-950 border border-white/5 focus:border-brand-primary/50 text-white rounded-lg px-4 py-3.5 focus:outline-none transition-all text-sm">
+                            </div>
+                            <div>
+                                <label for="client-email" class="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2 font-mono">Business Email</label>
+                                <input type="email" id="client-email" required placeholder="john@company.com" class="w-full bg-space-950 border border-white/5 focus:border-brand-primary/50 text-white rounded-lg px-4 py-3.5 focus:outline-none transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="client-company" class="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2 font-mono">Company Brand</label>
+                                <input type="text" id="client-company" required placeholder="Acme Corp" class="w-full bg-space-950 border border-white/5 focus:border-brand-primary/50 text-white rounded-lg px-4 py-3.5 focus:outline-none transition-all text-sm">
+                            </div>
+                            <div>
+                                <label for="client-team-size" class="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2 font-mono">Organization Scale</label>
+                                <select id="client-team-size" class="w-full bg-space-950 border border-white/5 focus:border-brand-primary/50 text-white rounded-lg px-4 py-3.5 focus:outline-none transition-all text-sm">
+                                    <option value="1-10">1 - 10 employees</option>
+                                    <option value="11-50" selected>11 - 50 employees</option>
+                                    <option value="51-250">51 - 250 employees</option>
+                                    <option value="251+">251+ enterprise scale</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-4">
+                            <button type="button" onclick="goToStep(2)" class="interactive-btn-primary px-6 py-3.5 bg-brand-primary text-white font-bold rounded-lg text-xs uppercase tracking-widest font-display flex items-center gap-2">
+                                <span>Define Goals</span>
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 Goals Selection -->
+                    <div id="form-step-2" class="space-y-6 hidden">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4 font-mono">Select Core Operational Needs</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <label class="border border-white/5 rounded-xl p-4 flex items-center gap-3 cursor-pointer hover:bg-white/5 transition-all bg-space-950">
+                                    <input type="checkbox" name="automation-goal" value="Support Automation" class="accent-brand-primary">
+                                    <div>
+                                        <p class="text-sm font-semibold text-white">Autonomous Client Support</p>
+                                        <p class="text-xs text-slate-500 font-mono mt-0.5">24/7 inbound support layers</p>
+                                    </div>
+                                </label>
+                                <label class="border border-white/5 rounded-xl p-4 flex items-center gap-3 cursor-pointer hover:bg-white/5 transition-all bg-space-950">
+                                    <input type="checkbox" name="automation-goal" value="Document Search" class="accent-brand-primary">
+                                    <div>
+                                        <p class="text-sm font-semibold text-white">Data Vectorization & RAG</p>
+                                        <p class="text-xs text-slate-500 font-mono mt-0.5">Unify unstructured enterprise manuals</p>
+                                    </div>
+                                </label>
+                                <label class="border border-white/5 rounded-xl p-4 flex items-center gap-3 cursor-pointer hover:bg-white/5 transition-all bg-space-950">
+                                    <input type="checkbox" name="automation-goal" value="LLM Fine Tuning" class="accent-brand-primary">
+                                    <div>
+                                        <p class="text-sm font-semibold text-white">Private Base Fine-Tuning</p>
+                                        <p class="text-xs text-slate-500 font-mono mt-0.5">Secure exclusive corporate modeling</p>
+                                    </div>
+                                </label>
+                                <label class="border border-white/5 rounded-xl p-4 flex items-center gap-3 cursor-pointer hover:bg-white/5 transition-all bg-space-950">
+                                    <input type="checkbox" name="automation-goal" value="Custom SaaS Build" class="accent-brand-primary">
+                                    <div>
+                                        <p class="text-sm font-semibold text-white">Custom SaaS / MVP Build</p>
+                                        <p class="text-xs text-slate-500 font-mono mt-0.5">Deploy dedicated system products</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="client-budget" class="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2 font-mono">Estimated Deployment Budget Range</label>
+                            <select id="client-budget" class="w-full bg-space-950 border border-white/5 focus:border-brand-primary/50 text-white rounded-lg px-4 py-3.5 focus:outline-none transition-all text-sm">
+                                <option value="Under $10k">Under $10,000</option>
+                                <option value="$10k-$30k" selected>$10,000 - $30,000</option>
+                                <option value="$30k-$100k">$30,000 - $100,000</option>
+                                <option value="$100k+">$100,000+ Enterprise Tier</option>
+                            </select>
+                        </div>
+
+                        <div class="flex justify-between pt-4">
+                            <button type="button" onclick="goToStep(1)" class="interactive-btn-primary px-5 py-3 border border-white/10 text-slate-400 rounded-lg text-xs uppercase font-mono flex items-center gap-2">
+                                <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                                <span>Back</span>
+                            </button>
+                            <button type="button" onclick="goToStep(3)" class="interactive-btn-primary px-6 py-3.5 bg-brand-primary text-white font-bold rounded-lg text-xs uppercase tracking-widest font-display flex items-center gap-2">
+                                <span>Verify Obstacles</span>
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 In-depth Bottlenecks -->
+                    <div id="form-step-3" class="space-y-6 hidden">
+                        <div>
+                            <label for="client-bottleneck" class="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2 font-mono">Detail Your Core Operational Labor Obstacle</label>
+                            <textarea id="client-bottleneck" rows="4" required placeholder="Describe the manual reports, repeated data scanning steps, or invoice tracking tasks bottlenecking your speed..." class="w-full bg-space-950 border border-white/5 focus:border-brand-primary/50 text-white rounded-lg p-4 focus:outline-none transition-all text-sm leading-relaxed"></textarea>
+                        </div>
+
+                        <div class="flex justify-between pt-4">
+                            <button type="button" onclick="goToStep(2)" class="interactive-btn-primary px-5 py-3 border border-white/10 text-slate-400 rounded-lg text-xs uppercase font-mono flex items-center gap-2">
+                                <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                                <span>Back</span>
+                            </button>
+                            <button type="submit" class="interactive-btn-primary px-8 py-4 bg-gradient-to-r from-brand-primary to-brand-secondary text-white font-bold rounded-lg text-xs uppercase tracking-widest font-display flex items-center gap-3">
+                                <i class="fa-regular fa-paper-plane"></i>
+                                <span>Transmit Technical Request</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Feedback confirmation slide-over -->
+                <div id="feedback-modal" class="hidden absolute inset-0 bg-space-950/95 flex flex-col items-center justify-center p-8 text-center z-20">
+                    <div class="w-12 h-12 rounded-lg bg-emerald-500/10 border border-emerald-500 text-emerald-400 flex items-center justify-center text-xl mb-6 animate-pulse">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl text-white">Diagnostics Transmitted</h3>
+                    <p class="text-slate-400 text-sm max-w-md mt-3 leading-relaxed font-light">
+                        Acknowledged, <span id="saved-name" class="text-brand-secondary font-semibold font-mono"></span>. Our core engineering group is mapping solutions for <span id="saved-company" class="text-brand-primary font-semibold font-mono"></span>. A dedicated technical integration draft blueprint will hit your inbox shortly.
+                    </p>
+                    <button onclick="resetForm()" class="mt-8 px-6 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-semibold uppercase tracking-widest text-slate-400 rounded-lg transition-all font-mono">
+                        Modify parameters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: FAQ Section -->
+    <section id="faq" class="relative py-32 z-10">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-brand-secondary font-mono text-[11px] uppercase tracking-widest font-bold">KNOWLEDGE BASE</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-gradient mt-3">
+                    Frequently Asked Technical Questions
+                </h2>
+            </div>
+            
+            <div class="space-y-4 max-w-3xl mx-auto">
+                <!-- FAQ Item 1 -->
+                <details class="glass-card rounded-xl border-white/5 group bg-space-950/60" open>
+                    <summary class="flex items-center justify-between p-6 cursor-pointer font-display font-semibold text-white select-none">
+                        How is Kendall different from using ChatGPT?
+                        <span class="transition-transform duration-300 group-open:rotate-180">
+                            <i class="fa-solid fa-chevron-down text-brand-primary text-sm"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed font-light border-t border-white/5 pt-4 mt-2">
+                        ChatGPT is a general-purpose chat interface. Kendall engineers deterministic, background-running systems that plug directly into your ERP, internal databases, and Slack channels. We build the hidden architecture that acts autonomously based on your exact business rules, rather than just answering questions.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="glass-card rounded-xl border-white/5 group bg-space-950/60">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer font-display font-semibold text-white select-none">
+                        Do you store or train on our proprietary corporate data?
+                        <span class="transition-transform duration-300 group-open:rotate-180">
+                            <i class="fa-solid fa-chevron-down text-brand-primary text-sm"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed font-light border-t border-white/5 pt-4 mt-2">
+                        Never. We build zero-retention architectures. Depending on your tier, we route data through enterprise endpoints (where data training is explicitly opted out) or deploy completely local, on-premise open-source models inside your own VPC so data never leaves your servers.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="glass-card rounded-xl border-white/5 group bg-space-950/60">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer font-display font-semibold text-white select-none">
+                        How long does a typical pipeline integration take?
+                        <span class="transition-transform duration-300 group-open:rotate-180">
+                            <i class="fa-solid fa-chevron-down text-brand-primary text-sm"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed font-light border-t border-white/5 pt-4 mt-2">
+                        For standard vectorization and API connection layers, we ship beta environments in 3-4 weeks. For highly complex multi-agent reasoning networks (e.g., autonomous legal underwriting), deployment timelines range from 6-8 weeks including rigorous security testing.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="glass-card rounded-xl border-white/5 group bg-space-950/60">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer font-display font-semibold text-white select-none">
+                        Can you connect to legacy, on-premise software?
+                        <span class="transition-transform duration-300 group-open:rotate-180">
+                            <i class="fa-solid fa-chevron-down text-brand-primary text-sm"></i>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed font-light border-t border-white/5 pt-4 mt-2">
+                        Yes. If it has an API, we can connect to it. If it doesn't have an API, we can deploy custom RPA (Robotic Process Automation) bridges or visual headless browser agents to extract and input data into legacy GUI interfaces automatically.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Final Bottom CTA Banner (Inspired by FocusAI) -->
+    <section class="relative py-24 z-10 px-6 sm:px-8 bg-space-900/40 border-t border-white/5">
+        <div class="max-w-5xl mx-auto">
+            <div class="relative rounded-[2rem] sm:rounded-[3rem] overflow-hidden bg-[#0A0A12] border border-white/10 p-12 sm:p-24 text-center shadow-2xl">
+                <!-- Radial starburst gradient background -->
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-brand-primary/30 via-space-950/0 to-transparent pointer-events-none"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-brand-secondary/20 via-space-950/0 to-transparent pointer-events-none"></div>
+                
+                <!-- Abstract Starburst Graphic -->
+                <div class="absolute -left-20 -bottom-20 opacity-40 pointer-events-none hidden sm:block">
+                    <div class="w-64 h-64 border-[1px] border-white/10 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+                    <div class="w-48 h-48 border-[1px] border-white/15 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+                    <div class="w-32 h-32 border-[1px] border-white/20 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+                    <i class="fa-solid fa-certificate text-6xl text-brand-primary/30 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></i>
+                </div>
+
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-12 text-left">
+                    <div class="flex-1">
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-6 leading-tight">
+                            Ready to automate your <br/> <span class="text-gradient">cognitive operations?</span>
+                        </h2>
+                        <p class="text-slate-400 mb-8 text-lg font-light max-w-lg">
+                            Join elite engineering teams leveraging our infrastructure to bypass manual labor and instantly scale their execution bandwidth.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#contact-form" class="interactive-btn-primary px-8 py-4 bg-white text-space-950 rounded-lg font-bold font-display uppercase tracking-widest text-xs hover:bg-slate-100 transition-colors text-center shadow-lg shadow-white/10">Start Building Now</a>
+                            <a href="#solutions" class="interactive-btn-primary px-8 py-4 bg-space-900 border border-white/10 text-white rounded-lg font-bold font-display uppercase tracking-widest text-xs hover:bg-space-800 transition-colors text-center">Test the Sandbox</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats / Details on the right side of CTA -->
+                    <div class="hidden md:flex flex-col gap-6 pl-12 border-l border-white/10">
+                        <div>
+                            <p class="font-display font-bold text-3xl text-white">4-6</p>
+                            <p class="text-[10px] text-slate-500 font-mono uppercase tracking-widest mt-1">Weeks to Deploy</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-3xl text-white">10x</p>
+                            <p class="text-[10px] text-slate-500 font-mono uppercase tracking-widest mt-1">Average ROI</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-3xl text-white">24/7</p>
+                            <p class="text-[10px] text-slate-500 font-mono uppercase tracking-widest mt-1">Node Uptime</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Block -->
+    <footer class="bg-space-950 border-t border-white/5 py-16 relative z-10 text-sm">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <!-- Brand Column -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-md bg-brand-primary flex items-center justify-center text-white text-xs">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <span class="font-display font-extrabold text-lg tracking-wider text-white uppercase">Kendall<span class="text-brand-secondary">.</span></span>
+                </div>
+                <p class="text-slate-500 text-xs leading-relaxed font-light">
+                    Robust operational systems. High-leverage cognitive workflows engineered exclusively for demanding enterprise groups.
+                </p>
+            </div>
+
+            <!-- Core systems list -->
+            <div>
+                <h4 class="font-mono text-xs uppercase text-slate-400 font-bold tracking-widest mb-4">Core Systems</h4>
+                <ul class="space-y-2 text-slate-500 text-xs">
+                    <li><a href="#services" class="hover:text-brand-primary transition-colors">Cognitive Agent Workflows</a></li>
+                    <li><a href="#services" class="hover:text-brand-primary transition-colors">Proprietary RAG Clusters</a></li>
+                    <li><a href="#services" class="hover:text-brand-primary transition-colors">Private LLM Fine-Tuning</a></li>
+                    <li><a href="#services" class="hover:text-brand-primary transition-colors">Corporate Architecture Analysis</a></li>
+                </ul>
+            </div>
+
+            <!-- Links list -->
+            <div>
+                <h4 class="font-mono text-xs uppercase text-slate-400 font-bold tracking-widest mb-4">Company</h4>
+                <ul class="space-y-2 text-slate-500 text-xs">
+                    <li><a href="#case-studies" class="hover:text-brand-primary transition-colors">Case Logs</a></li>
+                    <li><a href="#roi-calculator" class="hover:text-brand-primary transition-colors">Calculated Yield Engine</a></li>
+                    <li><a href="#solutions" class="hover:text-brand-primary transition-colors">Simulator Sandbox</a></li>
+                    <li><a href="#contact-form" class="hover:text-brand-primary transition-colors">Analysis Intake</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact/HQ Details -->
+            <div class="space-y-4">
+                <h4 class="font-mono text-xs uppercase text-slate-400 font-bold tracking-widest">Kendall HQ</h4>
+                <p class="text-slate-500 text-xs leading-relaxed font-light">
+                    Direct integration desk:<br>
+                    <a href="mailto:integrations@kendall.ai" class="text-slate-300 hover:text-brand-secondary transition-colors font-medium font-mono">integrations@kendall.ai</a>
+                </p>
+                <div class="flex items-center gap-3 pt-2 text-slate-400">
+                    <a href="#" class="hover:text-white transition-colors text-sm" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="hover:text-white transition-colors text-sm" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="hover:text-white transition-colors text-sm" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-600">
+            <p>&copy; 2026 Kendall AI Systems Inc. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:text-slate-400 transition-colors">Security Schema</a>
+                <a href="#" class="hover:text-slate-400 transition-colors">Privacy Protocols</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts for Sandbox & Particles -->
+    <script>
+        /* --- Neural Network Interactive Nodes Canvas Backing --- */
+        const canvas = document.getElementById('neural-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 140 };
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            const particleCount = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 12000), 100);
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    radius: Math.random() * 1.5 + 1
+                });
+            }
+        }
+
+        window.addEventListener('resize', initCanvas);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Connective loops
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 110) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 110) * 0.12})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Draw element points
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                if (mouse.x && mouse.y) {
+                    const dx = p.x - mouse.x;
+                    const dy = p.y - mouse.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        const force = (mouse.radius - dist) / mouse.radius;
+                        p.x += (dx / dist) * force * 1.2;
+                        p.y += (dy / dist) * force * 1.2;
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(99, 102, 241, 0.45)';
+                ctx.fill();
+            });
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        /* --- Header Sticky Scroller --- */
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-1', 'bg-space-950/90', 'shadow-2xl');
+            } else {
+                header.classList.remove('py-1', 'bg-space-950/90', 'shadow-2xl');
+            }
+        });
+
+        /* --- Mobile Navigation Trigger --- */
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileBtn.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            if (isOpen) {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-lg';
+            } else {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.className = 'fa-solid fa-xmark text-lg';
+            }
+        });
+
+        const navLinks = document.querySelectorAll('.mobile-nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-lg';
+            });
+        });
+
+        /* --- Smart Savings ROI Engine Calculations --- */
+        const hoursSlider = document.getElementById('hours-slider');
+        const teamSlider = document.getElementById('team-slider');
+        const laborSlider = document.getElementById('labor-slider');
+
+        const hoursVal = document.getElementById('hours-val');
+        const teamVal = document.getElementById('team-val');
+        const laborVal = document.getElementById('labor-val');
+
+        const savingsOutput = document.getElementById('savings-output');
+        const hoursFreedOutput = document.getElementById('hours-freed-output');
+
+        function calculateSavings() {
+            const hours = parseFloat(hoursSlider.value);
+            const team = parseInt(teamSlider.value);
+            const rate = parseFloat(laborSlider.value);
+
+            hoursVal.textContent = hours;
+            teamVal.textContent = team;
+            laborVal.textContent = rate;
+
+            const efficiencyRecovery = 0.8; // conservative 80% coverage rate
+            const weeklyHoursSaved = hours * team * efficiencyRecovery;
+            const yearlyHoursSaved = weeklyHoursSaved * 52;
+            const annualSavings = Math.round(yearlyHoursSaved * rate);
+
+            const monthlyHoursSaved = Math.round(weeklyHoursSaved * 4.33);
+
+            savingsOutput.textContent = `$${annualSavings.toLocaleString()}`;
+            hoursFreedOutput.textContent = `${monthlyHoursSaved.toLocaleString()} hrs`;
+        }
+
+        [hoursSlider, teamSlider, laborSlider].forEach(slider => {
+            slider.addEventListener('input', calculateSavings);
+        });
+
+        /* --- Multi-Step Strategic Discovery Questionnaire --- */
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function goToStep(step) {
+            // Validate step transitions
+            if (step > currentStep) {
+                if (currentStep === 1) {
+                    const name = document.getElementById('client-name').value;
+                    const email = document.getElementById('client-email').value;
+                    const company = document.getElementById('client-company').value;
+                    if (!name || !email || !company) return;
+                }
+            }
+
+            for (let i = 1; i <= totalSteps; i++) {
+                document.getElementById(`form-step-${i}`).classList.add('hidden');
+            }
+
+            document.getElementById(`form-step-${step}`).classList.remove('hidden');
+
+            currentStep = step;
+            const stepNames = ["Company Details", "Operational Needs", "Verify Obstacles"];
+            document.getElementById('form-step-indicator').textContent = `Step ${currentStep} of ${totalSteps}: ${stepNames[currentStep-1]}`;
+
+            const percent = (currentStep / totalSteps) * 100;
+            document.getElementById('form-progress').style.width = `${percent}%`;
+        }
+
+        const discoveryForm = document.getElementById('discovery-form');
+        discoveryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nameVal = document.getElementById('client-name').value;
+            const companyVal = document.getElementById('client-company').value;
+
+            document.getElementById('saved-name').textContent = nameVal;
+            document.getElementById('saved-company').textContent = companyVal;
+
+            document.getElementById('feedback-modal').classList.remove('hidden');
+        });
+
+        function resetForm() {
+            discoveryForm.reset();
+            document.getElementById('feedback-modal').classList.add('hidden');
+            goToStep(1);
+        }
+
+        /* --- Real-Time Sandbox Conversational Agent logic --- */
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const typingIndicator = document.getElementById('typing-indicator');
+
+        function sendPresetPrompt(messageText) {
+            triggerUserMessage(messageText);
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (text === '') return;
+
+            triggerUserMessage(text);
+            chatInput.value = '';
+        });
+
+        function triggerUserMessage(messageText) {
+            const userHtml = `
+                <div class="flex items-start gap-3 justify-end">
+                    <div class="bg-brand-primary text-white px-4 py-3 rounded-xl max-w-[85%] text-slate-100 font-light">
+                        ${escapeHTML(messageText)}
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-space-800 flex items-center justify-center text-slate-400 flex-shrink-0 text-xs">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+            `;
+            chatMessages.insertAdjacentHTML('beforeend', userHtml);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            typingIndicator.classList.remove('hidden');
+
+            setTimeout(() => {
+                typingIndicator.classList.add('hidden');
+                const response = getMockResponse(messageText);
+
+                const botHtml = `
+                    <div class="flex items-start gap-3 animate-fade-in">
+                        <div class="w-8 h-8 rounded-lg bg-brand-primary/10 border border-brand-primary/25 flex items-center justify-center text-brand-primary flex-shrink-0 text-xs">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="bg-space-900 border border-white/5 px-4 py-3 rounded-xl max-w-[85%] text-slate-300 leading-relaxed font-light">
+                            ${response}
+                        </div>
+                    </div>
+                `;
+                chatMessages.insertAdjacentHTML('beforeend', botHtml);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        function getMockResponse(input) {
+            const lowInput = input.toLowerCase();
+
+            if (lowInput.includes('tech') || lowInput.includes('stack') || lowInput.includes('specialize')) {
+                return "We assemble models using custom endpoints. Our base builds rely heavily on Claude 3.5 Sonnet, GPT-4o, and Llama-3-70B. Databases and indexes are mapped through Qdrant and Milvus, connected seamlessly using robust, low-latency node logic loops.";
+            }
+            if (lowInput.includes('time') || lowInput.includes('quickly') || lowInput.includes('deploy')) {
+                return "We prioritize speed without sacrificing architecture integrity. Fast-path pipelines (such as customized RAG clusters and API data transfers) typically ship a stable beta in **3 to 4 weeks**. Complex autonomous setups require **6 to 8 weeks**.";
+            }
+            if (lowInput.includes('strategy') || lowInput.includes('automation') || lowInput.includes('example')) {
+                return "A common strategic system we deploy is **Self-Healing Document Processing**. If a customer scans an invoice, our multi-modal agent checks the document formatting. It maps line items into database records, verifies total tallies with pre-set math logic, routes discrepancies to human slack channels, and registers correct invoices instantly.";
+            }
+            
+            return `Command noted. Developing logic to address: "${escapeHTML(input)}". We resolve complex manual issues using self-regulating workflows. Fill out our operational brief below to get a dedicated technical blueprint draft!`;
+        }
+
+        window.onload = function() {
+            initCanvas();
+            animateCanvas();
+            calculateSavings();
+        };
+    </script>
+</body>
+</html>
